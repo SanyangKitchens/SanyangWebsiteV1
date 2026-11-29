@@ -10,7 +10,7 @@
 // Both sites (UK and UAE) can use the same Apps Script: the "site" field says which one sent the form.
 
 const FORMS = {
-  enquiry: { fields: ["site", "page", "name", "company", "email", "phone", "buyer_type", "quantity", "location", "timing", "products", "message", "marketing"], required: ["name", "company", "email", "buyer_type", "message"] },
+  enquiry: { fields: ["site", "page", "name", "company", "email", "phone", "buyer_type", "quantity", "location", "timing", "products", "message", "marketing"], required: ["name", "email", "message"] },
   catalogue: { fields: ["site", "page", "name", "company", "email", "buyer_type", "marketing"], required: ["name", "company", "email"] },
 };
 const MULTI = new Set(["products"]);

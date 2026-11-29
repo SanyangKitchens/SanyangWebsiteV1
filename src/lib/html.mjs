@@ -120,7 +120,7 @@ export function ctaBand(m, { title, text, img = "sy-white-u" } = {}) {
     uk: "Send drawings or a unit schedule for each house type. We return an itemised quotation by order code, with sample doors for you and your client to sign off.",
     ae: "Send drawings, a BOQ or just an idea. Our in-house designers measure, draw and specify, and you approve samples before anything is made.",
   })}</p>
-<div class="btns">${btn("/contact/", t(m, { uk: "Request a quotation", ae: "Request a proposal" }))}${waBtn(m)}</div>
+<div class="btns">${btn("/contact/", t(m, { uk: "Get an itemised quotation", ae: "Get a design proposal" }))}${waBtn(m)}</div>
 </div></div></section>`;
 }
 
