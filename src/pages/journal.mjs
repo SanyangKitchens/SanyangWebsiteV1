@@ -45,7 +45,7 @@ ${faq ? `<h2 id="faq">Frequently asked questions</h2>${faqList(faq)}` : ""}
 <div class="callout mt2"><p><b>About the author.</b> Written by Sanyang's design and technical team, drawing on more than 25 years of manufacturing kitchen and bathroom cabinetry and more than 500 containers a month shipped to the United States. <a href="/about/">About Sanyang</a>.</p></div>
 </div>
 <aside class="toc"><p>In this article</p><ol>${toc.map(([id, h]) => `<li><a href="#${id}">${amp(h)}</a></li>`).join("")}${faq ? `<li><a href="#faq">FAQ</a></li>` : ""}</ol>
-<div class="side-cta"><b>${t(m, { uk: "Pricing a scheme?", ae: "Planning a project?" })}</b><p>${t(m, { uk: "Send your house types for an itemised quotation.", ae: "Our designers will turn your plans into a full proposal." })}</p><a class="btn gold sm" href="/contact/">Get in touch</a></div></aside>
+<div class="side-cta"><b>${t(m, { uk: "Pricing a scheme?", ae: "Planning a project?" })}</b><p>${t(m, { uk: "Send your house types for an itemised quotation.", ae: "Our designers will turn your plans into a full proposal." })}</p><a class="btn gold sm" href="/contact/">${t(m, { uk: "Send your house types", ae: "Send us your plans" })}</a></div></aside>
 </div></article>
 ${section("cream", `<p class="kicker">Keep reading</p><h2 style="margin-bottom:36px">Related <b>articles</b></h2><div class="posts">${related.map(postCard).join("")}</div>`)}
 ${ctaBand(m)}`;

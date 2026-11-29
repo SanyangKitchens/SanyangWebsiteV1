@@ -380,6 +380,13 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-of
 .form-status.ok{display:block;background:#EAF3EA;border-left:3px solid #3C7A41}
 .form-status.err{display:block;background:#F8E9E4;border-left:3px solid var(--brown)}
 @media (max-width:620px){.form{grid-template-columns:1fr}}
+textarea[rows="3"]{min-height:96px}
+.next-steps{margin-top:34px;padding-top:26px;border-top:1px solid var(--sand2)}
+.next-steps ol{list-style:none;margin:0;padding:0;display:grid;gap:16px;counter-reset:ns}
+.next-steps li{counter-increment:ns;display:grid;grid-template-columns:34px 1fr;column-gap:12px}
+.next-steps li::before{content:counter(ns);grid-row:span 2;width:30px;height:30px;border-radius:50%;background:var(--cream);color:var(--goldd);font-weight:700;font-size:14px;display:grid;place-items:center}
+.next-steps b{font-size:16px}
+.next-steps span{font-size:15px;color:var(--muted)}
 .contact-grid{display:grid;grid-template-columns:1.3fr .9fr;gap:56px}
 @media (max-width:900px){.contact-grid{grid-template-columns:1fr}}
 .cbox{background:var(--brown);color:var(--cream);padding:34px}

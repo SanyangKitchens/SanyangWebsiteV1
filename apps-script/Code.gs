@@ -33,12 +33,12 @@ function doPost(e) {
 
   const site = SITE[r.site] || SITE.uk;
   const notify = props.getProperty(r.site === "ae" ? "NOTIFY_AE" : "NOTIFY_UK");
-  const subject = r.form === "catalogue" ? `Catalogue request: ${r.name}, ${r.company} (${site.url})` : `New enquiry: ${r.company} (${r.buyer_type}, ${r.quantity || "size not given"}) via ${site.url}`;
+  const subject = r.form === "catalogue" ? `Catalogue request: ${r.name}, ${r.company} (${site.url})` : `New enquiry: ${r.company || r.name} (${r.quantity || "size not given"}) via ${site.url}`;
   const lines = Object.keys(r).filter(k => r[k] && k !== "form").map(k => `${k.replace(/_/g, " ")}: ${r[k]}`);
   if (notify) MailApp.sendEmail({ to: notify, replyTo: r.email, subject, body: lines.join("\n") + `\n\nSheet: ${SpreadsheetApp.getActive().getUrl()}` });
   const confirm = r.form === "catalogue"
     ? `Dear ${r.name},\n\nThank you for requesting our trade catalogue. A member of the team will email it to you shortly.\n\nSanyang Sales Team\n${site.url}\nWhatsApp / call: ${site.phone}`
-    : `Dear ${r.name},\n\nThank you for your enquiry. We will reply within one working day.\n\nIf you have drawings, a unit schedule or a BOQ, just reply to this email with them attached.\n\nSanyang Sales Team\n${site.url}\nWhatsApp / call: ${site.phone}`;
+    : `Dear ${r.name},\n\nThank you for your enquiry. Here is what happens next:\n\n1. A member of our sales team will reply within one working day. We won't call unless you ask us to.\n2. When you are ready, reply to this email with any drawings, ${r.site === "ae" ? "floor plans or a BOQ" : "house types or a unit schedule"}. Rough is fine.\n3. We send you an itemised ${r.site === "ae" ? "proposal" : "quotation"}, with sample doors to approve before anything is made.\n\nSanyang Sales Team\n${site.url}\nWhatsApp / call: ${site.phone}`;
   const opts = { name: "Sanyang Sales Team" };
   if (site.from && GmailApp.getAliases().indexOf(site.from) !== -1) opts.from = site.from;
   else if (notify) opts.replyTo = notify;

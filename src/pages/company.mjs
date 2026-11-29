@@ -16,7 +16,7 @@ function sectorsHub(m) {
     description: t(m, { uk: "Factory-direct kitchens for UK housebuilders, build-to-rent and student operators, housing providers, contractors, retailers and distributors.", ae: "Kitchens and joinery for UAE property developers, fit-out contractors, villa projects, interior designers and building-material merchants." }),
     hero: { kicker: "Who we supply", h1: t(m, { uk: "One factory, <b>every kind of project</b>", ae: "From one villa to <b>a whole community</b>" }), lede: t(m, { uk: "Specifications, packing and delivery set up for the way each part of the UK market buys kitchens.", ae: "Design, manufacture and delivery set up for the way UAE projects are built and handed over." }), trail: [["Who we supply"]], img: "sy-white-u" },
     schema: [bc(m, [["Who we supply", "/who-we-supply/"]])],
-    body: section("", `<div class="grid g3">${S.map(s => `<a class="icard" href="/who-we-supply/${s.slug}/"><div class="ph">${picture(s.img, { alt: `Kitchen for ${s.short.toLowerCase()}`, sizes: "(max-width:620px) 100vw, 33vw" })}</div><div class="tx"><h3>${s.short}</h3><p>${s.lede}</p><span class="tlink">Find out more →</span></div></a>`).join("")}</div>`) + ctaBand(m),
+    body: section("", `<div class="grid g3">${S.map(s => `<a class="icard" href="/who-we-supply/${s.slug}/"><div class="ph">${picture(s.img, { alt: `Kitchen for ${s.short.toLowerCase()}`, sizes: "(max-width:620px) 100vw, 33vw" })}</div><div class="tx"><h3>${s.short}</h3><p>${s.lede}</p><span class="tlink">See what we offer →</span></div></a>`).join("")}</div>`) + ctaBand(m),
   };
 }
 
@@ -31,7 +31,7 @@ function sectorPage(m, s) {
     schema: [bc(m, [["Who we supply", "/who-we-supply/"], [s.short, `/who-we-supply/${s.slug}/`]]), faqSchema(s.faq),
       { "@type": "Service", name: s.title, serviceType: "Kitchen cabinet manufacturing and supply", provider: { "@id": `${m.url}/#organization` }, areaServed: m.areaServed, audience: { "@type": "BusinessAudience", name: s.short } }],
     body: `${section("", `${head("What matters to you", "Solved at <b>the factory</b>")}<div class="grid g4">${s.pains.map(([h, p], i) => `<div class="card"><span class="num">0${i + 1}</span><h3>${h}</h3><p>${p}</p></div>`).join("")}</div>`)}
-${section("cream", `<div class="split"><div><p class="kicker">What you get</p><h2>Our <b>offer</b></h2>${ticks(s.offer)}<div class="btns">${btn("/contact/", t(m, { uk: "Discuss your project", ae: "Discuss your project" }))}${waBtn(m)}</div></div><div class="ph">${picture(s.img === "b26-p18" ? "b26-p2" : "b26-p18", { alt: "Sanyang kitchen made in our own factory", sizes: "(max-width:860px) 100vw, 50vw" })}</div></div>`)}
+${section("cream", `<div class="split"><div><p class="kicker">What you get</p><h2>Our <b>offer</b></h2>${ticks(s.offer)}<div class="btns">${btn("/contact/", t(m, { uk: "Get a price for your scheme", ae: "Tell us about your project" }))}${waBtn(m)}</div></div><div class="ph">${picture(s.img === "b26-p18" ? "b26-p2" : "b26-p18", { alt: "Sanyang kitchen made in our own factory", sizes: "(max-width:860px) 100vw, 50vw" })}</div></div>`)}
 ${section("", `${head("Recommended", "Collections <b>to start with</b>", "", btn("/kitchen-cabinets/", "All 16 collections", "btn"))}<div class="cgrid">${cols.map(collectionCard).join("")}</div>`)}
 ${section("dark", `${head("How it works", "The <b>process</b>")}${steps(m)}`)}
 ${section("", `<div class="split" style="align-items:start"><div><p class="kicker">FAQ</p><h2>Questions from <b>${s.short.toLowerCase()}</b></h2></div>${faqList(s.faq)}</div>`)}
@@ -179,10 +179,10 @@ function contact(m) {
     id: "contact", path: "/contact/", nav: "contact",
     title: t(m, { uk: "Contact Sanyang: Trade Enquiries and Quotations", ae: "Contact Sanyang UAE: Projects and Proposals" }),
     description: t(m, { uk: "Request a trade quotation from Sanyang Cabinetry. Email sales@sanyang.co.uk or WhatsApp +44 7955 170009. We reply within one working day.", ae: "Contact Sanyang Cabinetry in Dubai for kitchen and joinery proposals. Email sales@sanyang.ae, call or WhatsApp. Showroom in Deira, Dubai." }),
-    hero: { kicker: "Contact", h1: t(m, { uk: "Let's price your <b>next scheme</b>", ae: "Let's design your <b>next project</b>" }), lede: "Tell us about the project. We reply within one working day.", trail: [["Contact"]] },
+    hero: { kicker: "Contact", h1: t(m, { uk: "Let's price your <b>next scheme</b>", ae: "Let's design your <b>next project</b>" }), lede: "A line or two about the project is all we need. We reply within one working day, and we won't call unless you ask us to.", trail: [["Contact"]] },
     schema: [bc(m, [["Contact", "/contact/"]]), { "@type": "ContactPage" }],
     body: section("", `<div class="contact-grid"><div>${enquiryForm(m)}</div>
-<aside><div class="cbox"><h3>Talk to us</h3>
+<aside><div class="cbox"><h3>Rather message us?</h3>
 <a href="mailto:${m.email}">${MAIL}${m.email}</a><a href="${waLink(m)}" target="_blank" rel="noopener">${WA}WhatsApp ${m.whatsappDisplay}</a><a href="tel:${m.phoneHref}">${PHONE}${m.phone}</a>
 <p class="mt1">${m.hours}</p>${m.showroom ? `<p><b style="color:var(--cream)">Showroom</b><br>${m.showroom.full}<br>${m.showroom.hoursText}</p><a href="${mapsLink(m)}" target="_blank" rel="noopener">${PIN}Get directions</a><a href="/showroom/">${PIN}Plan your showroom visit</a>` : ""}</div>
 <div class="card mt2"><h3>Sending drawings?</h3><p>Large files are easiest by email or WhatsApp. Include house or unit types, quantities and your delivery dates.</p></div>
