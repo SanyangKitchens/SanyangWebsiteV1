@@ -95,7 +95,7 @@ ${indexable.map(p => {
   }).join("\n")}
 </urlset>
 `);
-  writeFileSync(`${OUT}/robots.txt`, `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${m.url}/sitemap.xml\n`);
+  writeFileSync(`${OUT}/robots.txt`, `User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /cdn-cgi/\n\nSitemap: ${m.url}/sitemap.xml\n`);
   mkdirSync(`${OUT}/journal`, { recursive: true });
   writeFileSync(`${OUT}/journal/feed.xml`, journal.feed(m));
   writeFileSync(`${OUT}/llms.txt`, `# ${m.brand}${key === "ae" ? " (UAE)" : ""}

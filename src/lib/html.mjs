@@ -236,12 +236,14 @@ ${page.preload || ""}
 ${assets.head || ""}
 </head>
 <body class="${page.bodyClass || ""}">
+<!--email_off--><!-- Stops Cloudflare's email obfuscation turning mailto links into /cdn-cgi/l/email-protection, which Google reports as a 404. -->
 ${header(m, page.nav, ctx)}
 <main id="main">
 ${page.hero ? pageHero(page.hero) : ""}
 ${page.body}
 </main>
 ${footer(m, ctx)}
+<!--/email_off-->
 <script src="/assets/${assets.js.site}" defer></script>
 </body>
 </html>
