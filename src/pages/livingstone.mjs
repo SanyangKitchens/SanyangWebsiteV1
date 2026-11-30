@@ -47,7 +47,7 @@ function hub(m) {
   ];
   const about = [
     "A family-owned business that began in a garage and now makes every piece in its own factory in Epping, Cape Town.",
-    "Led by Gavin Smit, who brings more than 30 years in manufacturing and process engineering, with his son Aaron Smit, who runs exports.",
+    "Led by a founder with more than 30 years in manufacturing and process engineering.",
     "More than 15 years of success in South Africa, trusted by architects, designers, luxury hotels and developers.",
     "Its own composite stone, developed in-house, and an ISO 9001:2015 certified quality management system.",
   ];
