@@ -13,6 +13,7 @@ import * as home from "./src/pages/home.mjs";
 import * as products from "./src/pages/products.mjs";
 import * as company from "./src/pages/company.mjs";
 import * as journal from "./src/pages/journal.mjs";
+import * as livingstone from "./src/pages/livingstone.mjs";
 
 const read = f => readFileSync(f, "utf8");
 const hash = s => createHash("sha256").update(s).digest("hex").slice(0, 10);
@@ -29,7 +30,7 @@ const REDIRECTS = {
 function buildPages(m) {
   const posts = journal.postsFor(m);
   const ctx = { collections: COLLECTIONS, sectors: SECTORS[m.key], posts };
-  const list = [...home.pages(m, ctx), ...products.pages(m), ...company.pages(m), ...journal.pages(m)];
+  const list = [...home.pages(m, ctx), ...products.pages(m), ...livingstone.pages(m), ...company.pages(m), ...journal.pages(m)];
   return { list, ctx };
 }
 
@@ -61,7 +62,7 @@ for (const key of keys) {
   const assets = { css: minifyCss(read("src/styles/site.css")), js: { site: jsFile }, head: m.analytics || "" };
 
   // HTML sitemap and 404, built from the page list.
-  const groups = [["Products", p => p.path.startsWith("/kitchen-cabinets") || ["/colours/", "/cabinet-units/", "/handles/", "/construction/", "/panels-and-mouldings/", "/sample-kitchen/", "/bathroom-vanities/", "/catalogue/"].includes(p.path)], ["Who we supply", p => p.path.startsWith("/who-we-supply")], ["Company", p => !p.path.startsWith("/journal") && !p.path.startsWith("/kitchen-cabinets") && !p.path.startsWith("/who-we-supply")], ["Journal", p => p.path.startsWith("/journal")]];
+  const groups = [["Products", p => p.path.startsWith("/kitchen-cabinets") || p.path.startsWith("/livingstone-baths") || ["/colours/", "/cabinet-units/", "/handles/", "/construction/", "/panels-and-mouldings/", "/sample-kitchen/", "/bathroom-vanities/", "/catalogue/"].includes(p.path)], ["Who we supply", p => p.path.startsWith("/who-we-supply")], ["Company", p => !p.path.startsWith("/journal") && !p.path.startsWith("/kitchen-cabinets") && !p.path.startsWith("/who-we-supply")], ["Journal", p => p.path.startsWith("/journal")]];
   const used = new Set();
   const sm = groups.map(([g, f]) => { const items = list.filter(p => !used.has(p) && f(p)); items.forEach(p => used.add(p)); return `<h2 class="mt3">${g}</h2><ul class="sitemap-list mt1">${items.map(p => `<li><a href="${p.path}">${amp(strip(p.title === "Home" ? "Home" : p.title))}</a></li>`).join("")}</ul>`; }).join("");
   list.push({ id: "sitemap", path: "/sitemap/", nav: "", title: "Sitemap", description: `Every page on the ${m.brand} website${key === "ae" ? " for the UAE" : ""}: kitchen collections, units, sectors, company information and the Journal.`, hero: { kicker: "Sitemap", h1: "All <b>pages</b>", trail: [["Sitemap"]] }, body: section("", sm) });
@@ -102,10 +103,10 @@ ${indexable.map(p => {
 
 > ${strip(list[0].description)}
 
-${m.brand} is a kitchen and bathroom cabinet manufacturer with ${m.proof.years} years of experience, its own factories in China, Vietnam and Thailand (${m.proof.area} m²), and more than ${m.proof.containers.replace("+", "")} containers a month shipped to the United States. ${key === "uk" ? "It supplies housebuilders, developers, contractors, housing providers, retailers and distributors in the UK and Ireland, trade only." : "In the UAE it designs, manufactures and supplies kitchens, wardrobes, vanities and doors for developers, contractors and designers, with in-house design and flexible payment terms."} Certifications: ISO 9001:2015, FSC-certified timber available, E1 / CARB Phase 2 boards, KCMA-tested cabinetry. Every cabinet has a ${m.proof.warrantyYears}-year warranty. Contact: ${m.email}, WhatsApp ${m.whatsappDisplay}.
+${m.brand} is a kitchen and bathroom cabinet manufacturer with ${m.proof.years} years of experience, its own factories in China, Vietnam and Thailand (${m.proof.area} m²), and more than ${m.proof.containers.replace("+", "")} containers a month shipped to the United States. ${key === "uk" ? "It supplies housebuilders, developers, contractors, housing providers, retailers and distributors in the UK and Ireland, trade only." : "In the UAE it designs, manufactures and supplies kitchens, wardrobes, vanities and doors for developers, contractors and designers, with in-house design and flexible payment terms."} Certifications: ISO 9001:2015, FSC-certified timber available, E1 / CARB Phase 2 boards, KCMA-tested cabinetry. Every cabinet has a ${m.proof.warrantyYears}-year warranty. ${key === "uk" ? "Sanyang Cabinetry Limited is the authorised UK wholesale distributor of Livingstone Baths" : `${m.company.legalName}, Dubai is the authorised distributor of Livingstone Baths for the UAE and the Gulf`}: composite stone freestanding baths and basins handcrafted in Cape Town, South Africa (https://livingstonebaths.com). Contact: ${m.email}, WhatsApp ${m.whatsappDisplay}.
 
 ## Key pages
-${["/", "/kitchen-cabinets/", "/construction/", "/cabinet-units/", "/colours/", "/who-we-supply/", "/how-it-works/", "/shipping-and-delivery/", "/quality/", "/faq/", "/contact/"].map(p => { const pg = seen.get(p); return pg ? `- [${strip(pg.title === "Home" ? m.brand : pg.title)}](${m.url}${p}): ${strip(pg.description)}` : ""; }).filter(Boolean).join("\n")}
+${["/", "/kitchen-cabinets/", "/livingstone-baths/", "/construction/", "/cabinet-units/", "/colours/", "/who-we-supply/", "/how-it-works/", "/shipping-and-delivery/", "/quality/", "/faq/", "/contact/"].map(p => { const pg = seen.get(p); return pg ? `- [${strip(pg.title === "Home" ? m.brand : pg.title)}](${m.url}${p}): ${strip(pg.description)}` : ""; }).filter(Boolean).join("\n")}
 
 ## Collections
 ${COLLECTIONS.map(c => `- [${c.name}, ${c.sub}](${m.url}/kitchen-cabinets/${c.slug}/): ${c.desc}`).join("\n")}
