@@ -4,6 +4,7 @@ import { picture, tile, btn, t, amp, esc, breadcrumbSchema, faqSchema, ctaBand, 
 import { doorTile, collectionCard, ticks, faqList, section, head, certs } from "../lib/parts.mjs";
 import { COLLECTIONS, TIERS, TIER_ROWS, CAT, COMPLIANCE, KEY_DIMS, HARDWARE, SPECTRUM_PROFILES, totalDoors } from "../data/collections.mjs";
 import { catalogueForm } from "../lib/forms.mjs";
+import { livingstoneBand } from "./livingstone.mjs";
 
 const cabinet = COLLECTIONS.filter(c => c.group === "cabinet"), ranges = COLLECTIONS.filter(c => c.group === "range");
 const sizesLine = m => t(m, { uk: "UK modular widths from 150 to 1200 mm", ae: "Metric modular widths from 150 to 1200 mm" });
@@ -241,6 +242,7 @@ ${ticks(["Vanity sink bases 600, 750, 900 and 1200 wide", "Drawer bases, combina
 <div class="btns">${btn("/contact/", t(m, { uk: "Quote vanities for a scheme", ae: "Get a vanity proposal" }))}${btn("/cabinet-units/#vanity", "See vanity unit sizes", "btn")}</div></div>
 <div class="ph tall">${picture("sy-va13", { alt: "Green shaker bathroom vanity with brass handles", sizes: "(max-width:860px) 100vw, 50vw" })}</div></div>`) +
     section("cream", `${head("Gallery", "Vanities in <b>our finishes</b>")}<div class="gal">${gal.map(([p, a]) => `<figure>${picture(p, { alt: a, sizes: "(max-width:700px) 100vw, 33vw" })}<figcaption>${a}</figcaption></figure>`).join("")}</div>`) +
+    livingstoneBand(m) +
     section("", `${head("Vanity units", "Four types, <b>every finish</b>")}<div class="ugrid">${CAT.units.vanity.map(u => `<div class="ucard"><div class="dw" role="img" aria-label="${esc(u.name)}">${u.svg.replace(/width="[^"]+mm" height="[^"]+mm"/, "")}</div><span class="uc">${u.code}</span><span class="un">${u.name}</span><span class="uw"><span>W</span>${u.widths.join(" · ")}</span><span class="ux">${u.note}</span></div>`).join("")}</div>`) + ctaBand(m, { img: "sy-bath" });
   return {
     id: "bathrooms", path: "/bathroom-vanities/", nav: "bathrooms",

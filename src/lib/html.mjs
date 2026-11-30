@@ -77,7 +77,7 @@ export function orgSchema(m) {
     ...(m.company.number && { identifier: { "@type": "PropertyValue", propertyID: "Companies House", value: m.company.number } }),
     ...(m.company.vat && { vatID: m.company.vat }),
     areaServed: m.areaServed.map(c => ({ "@type": "Country", name: c })),
-    knowsAbout: ["Kitchen cabinets", "Bathroom vanities", "Fitted wardrobes", "Internal doors", "Flat-pack kitchens", "Shaker kitchens", "Contract kitchens", "Kitchen joinery"],
+    knowsAbout: ["Kitchen cabinets", "Bathroom vanities", "Freestanding baths", "Stone basins", "Fitted wardrobes", "Internal doors", "Flat-pack kitchens", "Shaker kitchens", "Contract kitchens", "Kitchen joinery"],
     hasCredential: ["ISO 9001:2015", "FSC chain of custody (certified timber available)", "E1 / CARB Phase 2 boards"].map(n => ({ "@type": "EducationalOccupationalCredential", name: n })),
     contactPoint: [{ "@type": "ContactPoint", contactType: "sales", email: m.email, telephone: m.phone, areaServed: m.areaServed, availableLanguage: ["en"] }],
     ...(sameAs.length && { sameAs }),
@@ -94,7 +94,7 @@ export const websiteSchema = m => ({
 export function nav(m) {
   return [
     { href: "/kitchen-cabinets/", label: "Kitchens", key: "kitchens", menu: "kitchens" },
-    { href: "/bathroom-vanities/", label: "Bathrooms", key: "bathrooms" },
+    { href: "/bathroom-vanities/", label: "Bathrooms", key: "bathrooms", menu: "bathrooms" },
     { href: "/who-we-supply/", label: "Who we supply", key: "sectors", menu: "sectors" },
     { href: "/how-it-works/", label: "How it works", key: "how", menu: "how" },
     { href: "/about/", label: "About", key: "about", menu: "about" },
@@ -140,6 +140,13 @@ const simpleMenu = items => `<div class="mega small"><div class="wrap"><ul class
 function header(m, active, ctx) {
   const menus = {
     kitchens: megaKitchens(ctx.collections),
+    bathrooms: simpleMenu([
+      ["/bathroom-vanities/", "Bathroom vanities", "Vanity units in every door collection"],
+      ["/livingstone-baths/", "Livingstone baths and basins", t(m, { uk: "Authorised UK wholesale distributor", ae: "Authorised distributor, UAE and the Gulf" })],
+      ["/livingstone-baths/baths/", "Freestanding baths", "16 composite stone baths"],
+      ["/livingstone-baths/basins/", "Stone basins", "22 countertop, butler and pillar basins"],
+      ["/livingstone-baths/marsa-al-arab/", "Marsa Al Arab, Dubai", "120 custom Livingstone baths"],
+    ]),
     sectors: simpleMenu(ctx.sectors.map(s => [`/who-we-supply/${s.slug}/`, s.short, s.menu])),
     how: simpleMenu([
       ["/how-it-works/", "How it works", "From drawings to delivery"],
@@ -169,7 +176,7 @@ function header(m, active, ctx) {
 <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><span></span></button>
 </div></header>
 <div class="drawer" id="drawer" hidden><div class="wrap">
-<ul>${nav(m).map(n => `<li><a href="${n.href}">${n.label}</a></li>`).join("")}${m.showroom ? `<li><a href="/showroom/">Showroom</a></li>` : ""}<li><a href="/colours/">Colour finder</a></li><li><a href="/catalogue/">Catalogue</a></li><li><a href="/contact/">Contact</a></li></ul>
+<ul>${nav(m).map(n => `<li><a href="${n.href}">${n.label}</a></li>`).join("")}${m.showroom ? `<li><a href="/showroom/">Showroom</a></li>` : ""}<li><a href="/livingstone-baths/">Livingstone baths</a></li><li><a href="/colours/">Colour finder</a></li><li><a href="/catalogue/">Catalogue</a></li><li><a href="/contact/">Contact</a></li></ul>
 <div class="btns">${btn("/contact/", t(m, { uk: "Get a quotation", ae: "Get a proposal" }))}${waBtn(m)}</div>
 </div></div>`;
 }
@@ -185,7 +192,7 @@ function footer(m, ctx) {
 <div class="f-brand"><picture><source type="image/webp" srcset="/img/logo/logo-light.webp"><img src="/img/logo/logo-light.png" width="640" height="163" alt="${m.brand}" loading="lazy"></picture>
 <p>${t(m, { uk: "Kitchen and bathroom cabinetry made in our own factories, for housebuilders, developers, contractors and the kitchen trade across the UK and Ireland.", ae: "Kitchens, wardrobes, vanities and doors, designed in-house and made in our own factories, for developers, contractors and the trade across the UAE." })}</p>
 <p class="f-contact"><a href="mailto:${m.email}">${MAIL}${m.email}</a><a href="tel:${m.phoneHref}">${PHONE}${m.phone}</a><a href="${waLink(m)}" target="_blank" rel="noopener">${WA}WhatsApp ${m.whatsappDisplay}</a>${m.showroom ? `<a href="/showroom/">${PIN}Showroom: ${m.showroom.full}</a>` : ""}</p></div>
-${col("Products", [["/kitchen-cabinets/", "Kitchen cabinets"], ["/colours/", "Colour finder"], ["/cabinet-units/", "Cabinet units"], ["/handles/", "Handles"], ["/bathroom-vanities/", "Bathroom vanities"], ["/construction/", "Construction"], ["/catalogue/", "Trade catalogue"]])}
+${col("Products", [["/kitchen-cabinets/", "Kitchen cabinets"], ["/colours/", "Colour finder"], ["/cabinet-units/", "Cabinet units"], ["/handles/", "Handles"], ["/bathroom-vanities/", "Bathroom vanities"], ["/livingstone-baths/", "Livingstone baths and basins"], ["/construction/", "Construction"], ["/catalogue/", "Trade catalogue"]])}
 ${col("Who we supply", ctx.sectors.map(s => [`/who-we-supply/${s.slug}/`, s.short]))}
 ${col("Company", [["/about/", "About Sanyang"], ["/our-factories/", "Our factories"], ["/how-it-works/", "How it works"], ["/quality/", "Quality"], ["/warranty/", "Warranty"], ["/journal/", "Journal"], ["/faq/", "FAQ"], ...(m.showroom ? [["/showroom/", "Showroom"]] : []), ["/contact/", "Contact"]])}
 </div>

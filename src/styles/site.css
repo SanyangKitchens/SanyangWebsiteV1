@@ -444,3 +444,35 @@ textarea[rows="3"]{min-height:96px}
 .topbar a{white-space:nowrap}
 .topbar p:first-child{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:560px){.topbar .tb-r{gap:14px}.topbar .tb-phone{display:none}}
+/* Livingstone baths and basins */
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:36px 24px}
+.pgrid.bsg{grid-template-columns:repeat(4,1fr)}
+@media (max-width:980px){.pgrid{grid-template-columns:repeat(2,1fr)}.pgrid.bsg{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:620px){.pgrid{grid-template-columns:1fr}.pgrid.bsg{grid-template-columns:repeat(2,1fr);gap:28px 14px}}
+.pcard{margin:0}
+.pcard .ph{overflow:hidden;background:var(--sand)}
+.pcard .ph img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.pcard .ph.wide img{aspect-ratio:3/2}
+.pcard figcaption{padding-top:14px}
+.pcard h3{font-size:18px;margin:0 0 4px}
+.pcard .dim{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.pcard.bs .ph{background:#fff;border:1px solid var(--line);aspect-ratio:1;display:flex;align-items:center;justify-content:center;padding:14%}
+.pcard.bs .ph picture{display:flex;align-items:center;justify-content:center;width:100%;height:100%}
+.pcard.bs .ph img{width:auto;height:auto;max-width:100%;max-height:100%;aspect-ratio:auto;object-fit:contain}
+.pcard.bs h3{font-size:16px}
+.swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:8px}
+.sw{text-align:center}
+.sw i{display:block;width:clamp(52px,6vw,76px);aspect-ratio:1;border-radius:50%;margin:0 auto 10px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14),0 2px 6px rgba(42,32,25,.18)}
+.sw b{font-size:13px;font-weight:600}
+.liv-logo img{width:220px;background:#fff;padding:14px 18px;border:1px solid var(--line)}
+.liv-steps{grid-template-columns:1fr;border-top:0}
+.liv-steps li{padding:18px 0 20px 64px}
+.liv-steps li::before{position:absolute;left:0;top:18px;font-size:34px}
+.liv-sample{background:var(--brown);border:0;color:var(--cream)}
+.liv-sample h3{color:var(--cream)}
+.liv-sample p{color:rgba(243,236,228,.85)}
+.liv-num{background:var(--brown);color:var(--cream);padding:28px 30px}
+.liv-num b{display:block;font-size:64px;font-weight:200;color:var(--gold);line-height:1}
+.liv-num span{display:block;margin-top:10px;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+.p-hero.img .btn:not(.primary):not(.wa):not(.gold){color:var(--cream);border-color:rgba(243,236,228,.55)}
+.p-hero.img .btn:not(.primary):not(.wa):not(.gold):hover{background:var(--cream);color:var(--ink)}

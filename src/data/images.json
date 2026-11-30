@@ -253,6 +253,172 @@
     800
    ]
   },
+  "liv-adele": {
+   "width": 632,
+   "height": 421,
+   "widths": [
+    480,
+    632
+   ]
+  },
+  "liv-alexa": {
+   "width": 360,
+   "height": 360,
+   "widths": [
+    360
+   ]
+  },
+  "liv-amelia": {
+   "width": 512,
+   "height": 512,
+   "widths": [
+    480,
+    512
+   ]
+  },
+  "liv-aryna-fluted": {
+   "width": 632,
+   "height": 421,
+   "widths": [
+    480,
+    632
+   ]
+  },
+  "liv-aryna": {
+   "width": 632,
+   "height": 421,
+   "widths": [
+    480,
+    632
+   ]
+  },
+  "liv-chloe": {
+   "width": 496,
+   "height": 702,
+   "widths": [
+    480,
+    496
+   ]
+  },
+  "liv-dakota": {
+   "width": 1652,
+   "height": 1101,
+   "widths": [
+    480,
+    800,
+    1200,
+    1600,
+    1652
+   ]
+  },
+  "liv-frances": {
+   "width": 704,
+   "height": 471,
+   "widths": [
+    480,
+    704
+   ]
+  },
+  "liv-hero": {
+   "width": 1654,
+   "height": 1103,
+   "widths": [
+    480,
+    800,
+    1200,
+    1600,
+    1654
+   ]
+  },
+  "liv-isola": {
+   "width": 490,
+   "height": 735,
+   "widths": [
+    480,
+    490
+   ]
+  },
+  "liv-lily": {
+   "width": 768,
+   "height": 512,
+   "widths": [
+    480,
+    768
+   ]
+  },
+  "liv-lusso": {
+   "width": 700,
+   "height": 467,
+   "widths": [
+    480,
+    700
+   ]
+  },
+  "liv-marsa1": {
+   "width": 1336,
+   "height": 891,
+   "widths": [
+    480,
+    800,
+    1200,
+    1336
+   ]
+  },
+  "liv-marsa2": {
+   "width": 1336,
+   "height": 891,
+   "widths": [
+    480,
+    800,
+    1200,
+    1336
+   ]
+  },
+  "liv-monica": {
+   "width": 1630,
+   "height": 1228,
+   "widths": [
+    480,
+    800,
+    1200,
+    1600,
+    1630
+   ]
+  },
+  "liv-monroe": {
+   "width": 1652,
+   "height": 1101,
+   "widths": [
+    480,
+    800,
+    1200,
+    1600,
+    1652
+   ]
+  },
+  "liv-sienna": {
+   "width": 576,
+   "height": 384,
+   "widths": [
+    480,
+    576
+   ]
+  },
+  "liv-taylor": {
+   "width": 432,
+   "height": 540,
+   "widths": [
+    432
+   ]
+  },
+  "liv-zara": {
+   "width": 750,
+   "height": 501,
+   "widths": [
+    480,
+    750
+   ]
+  },
   "sanyang-factory": {
    "width": 1000,
    "height": 750,
@@ -2939,6 +3105,94 @@
   "handles/h83": [
    360,
    432
+  ],
+  "liv/acuto-basin": [
+   360,
+   247
+  ],
+  "liv/amber-basin": [
+   360,
+   269
+  ],
+  "liv/ariana-pillar-basin": [
+   272,
+   587
+  ],
+  "liv/brodee-basin": [
+   360,
+   296
+  ],
+  "liv/brodee-fluted": [
+   360,
+   306
+  ],
+  "liv/butler-basin": [
+   360,
+   299
+  ],
+  "liv/butler-fluted": [
+   360,
+   292
+  ],
+  "liv/coco-basin": [
+   360,
+   307
+  ],
+  "liv/double-butler-fluted": [
+   360,
+   283
+  ],
+  "liv/gemelli-basin": [
+   360,
+   254
+  ],
+  "liv/hailey-underslung": [
+   360,
+   252
+  ],
+  "liv/margot-pillar-basin": [
+   295,
+   602
+  ],
+  "liv/maya-basin": [
+   360,
+   322
+  ],
+  "liv/mila-basin": [
+   360,
+   265
+  ],
+  "liv/nuova-basin": [
+   360,
+   237
+  ],
+  "liv/ophelia-basin": [
+   360,
+   251
+  ],
+  "liv/ovale-large": [
+   360,
+   247
+  ],
+  "liv/risata-basin": [
+   360,
+   262
+  ],
+  "liv/rose-basin": [
+   286,
+   200
+  ],
+  "liv/sophia-basin": [
+   360,
+   264
+  ],
+  "liv/stella-basin": [
+   341,
+   277
+  ],
+  "liv/zoe-underslung": [
+   360,
+   237
   ]
  }
 }
