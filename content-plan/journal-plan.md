@@ -48,7 +48,7 @@ search for (Search Console queries once available, then trade press, forums and 
 | [x] 2026-11-26 handleless-kitchen-guide | Handleless kitchens: J-pull, true handleless and push-to-open | handleless kitchen | Design and trends | /handles/, /kitchen-cabinets/ |
 | [x] 2026-11-27 integrated-appliance-housing-sizes | Integrated appliance housings that fit first time | integrated appliance housing sizes | Buying guides | /cabinet-units/ |
 | [x] 2026-11-30 importing-kitchens-to-uk-duty | Importing kitchens to the UK: duty, VAT and paperwork | importing kitchens to UK duty | Market insight | /shipping-and-delivery/, /journal/incoterms-exw-fob-cif-ddp-kitchen-imports/ |
-| [ ] | Worktops for trade kitchens: laminate, quartz or solid surface | best kitchen worktop for new build | Materials and construction | /sample-kitchen/ |
+| [x] 2026-12-01 best-kitchen-worktop-new-build | Worktops for trade kitchens: laminate, quartz or solid surface | best kitchen worktop for new build | Materials and construction | /sample-kitchen/ |
 | [ ] | Kitchen layouts for small UK flats | small flat kitchen layout | Design and trends | /cabinet-units/, /who-we-supply/build-to-rent-and-student/ |
 | [ ] | Pre-shipment inspection: what a kitchen QC report covers | pre shipment inspection kitchen cabinets | Projects and procurement | /quality/, /our-factories/ |
 | [ ] | Utility rooms from standard kitchen units | utility room units | Design and trends | /cabinet-units/, /colours/ |
@@ -113,7 +113,7 @@ search for (Search Console queries once available, then trade press, forums and 
 | [x] 2026-11-26 handleless-kitchen-dubai | Handleless kitchens for modern UAE apartments | handleless kitchen dubai | Design and trends | /handles/ |
 | [x] 2026-11-27 built-in-oven-cabinet | Appliance housings for UAE kitchen layouts | built in oven cabinet | Buying guides | /cabinet-units/ |
 | [x] 2026-11-30 import-kitchen-cabinets-to-uae | Importing kitchens into the UAE: duty and Jebel Ali | import kitchen cabinets to uae | Market insight | /shipping-and-delivery/ |
-| [ ] | Worktops for hot climates: quartz, granite or porcelain | kitchen countertop uae | Materials and construction | /design-service/ |
+| [x] 2026-12-01 kitchen-countertop-uae | Worktops for hot climates: quartz, granite or porcelain | kitchen countertop uae | Materials and construction | /design-service/ |
 | [ ] | Kitchen sizes for Dubai studios and one-bed flats | small kitchen design dubai | Design and trends | /cabinet-units/ |
 | [ ] | Majlis, pantry and dirty kitchens in UAE villas | dirty kitchen design | Design and trends | /journal/show-kitchen-vs-working-kitchen-villa-design/ |
 | [ ] | Bathroom vanities for hotels and serviced apartments | bathroom vanity dubai | Buying guides | /bathroom-vanities/ |
