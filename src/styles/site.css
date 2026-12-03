@@ -490,3 +490,8 @@ textarea[rows="3"]{min-height:96px}
 .checks.stack input{margin-top:4px;flex:none}
 textarea[rows="2"]{min-height:72px}
 .form[hidden]{display:none!important}
+.directors{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px}
+.dir-row[hidden],.add-row[hidden]{display:none}
+.add-row{grid-column:1/-1;justify-self:start;background:none;border:0;padding:0;font:600 14px var(--f);color:var(--brown);cursor:pointer}
+.add-row:hover{text-decoration:underline}
+@media (max-width:620px){.directors{grid-template-columns:1fr}}

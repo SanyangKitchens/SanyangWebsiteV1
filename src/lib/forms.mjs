@@ -56,6 +56,12 @@ const area = (label, name, { req = false, rows = 2, ph = "", auto = "" } = {}) =
   `<div class="full"><label for="f-${name}">${label}${req ? "" : " <small>(optional)</small>"}</label><textarea id="f-${name}" name="${name}" rows="${rows}"${req ? " required" : ""}${ph ? ` placeholder="${esc(ph)}"` : ""}${auto ? ` autocomplete="${auto}"` : ""}></textarea></div>`;
 const part = (n, title, note = "") => `<div class="full form-part${n === 1 ? " first" : ""}"><p class="kicker">Part ${n}</p><h2>${title}</h2>${note ? `<p class="form-note">${note}</p>` : ""}</div>`;
 
+// Director 1 and 2 are shown; "Add another director" reveals up to 6. All go in one "directors" column.
+const MAX_DIRECTORS = 6;
+const directorFields = () => `<div class="full directors" data-more>${Array.from({ length: MAX_DIRECTORS }, (_, i) =>
+  `<div class="dir-row"${i > 1 ? " hidden" : ""}><label for="f-director-${i + 1}">Director ${i + 1}${i ? " <small>(optional)</small>" : ""}</label><input id="f-director-${i + 1}" name="directors" type="text" autocomplete="off" placeholder="Full name"${i ? "" : " required"}></div>`).join("")}
+<button type="button" class="add-row" data-add>+ Add another director</button></div>`;
+
 export function kycForm(m) {
   return `<form class="form" method="post" action="/api/submit" data-ajax data-ok-title="Thank you, your details are submitted" data-ok="We have sent a confirmation to your email. Our team will be in touch once your trade account is set up. Any questions in the meantime: ${m.email}.">
 ${hidden(m, "kyc")}
@@ -63,7 +69,7 @@ ${part(1, "Company details")}
 ${field("Registered company name", "company_name", { req: true, auto: "organization" })}
 ${field("Companies House number", "company_number", { req: true, ph: "e.g. 12345678" })}
 ${area("Registered address", "registered_address", { req: true, auto: "street-address" })}
-${field("Directors (full names)", "directors", { req: true, full: true })}
+${directorFields()}
 ${select("Years trading", "years_trading", ["Under 1 year", "1 to 2 years", "2 to 5 years", "5 to 10 years", "Over 10 years"])}
 ${select("Annual turnover", "turnover", ["Under £250,000", "£250,000 to £1 million", "£1 million to £5 million", "£5 million to £10 million", "Over £10 million"])}
 ${select("Number of employees", "employees", ["1 to 5", "6 to 10", "11 to 25", "26 to 50", "51 to 100", "Over 100"])}
