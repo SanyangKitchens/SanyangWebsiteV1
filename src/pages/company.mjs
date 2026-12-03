@@ -46,7 +46,7 @@ function about(m) {
     id: "about", path: "/about/", nav: "about",
     title: t(m, { uk: "About Sanyang: Kitchen Cabinet Manufacturer for 25+ Years", ae: "About Sanyang: 25+ Years of Kitchen Manufacturing" }),
     description: "Sanyang has made kitchen and bathroom cabinetry for more than 25 years and ships 500+ containers a month to the US. Our story, our factories and our values.",
-    hero: { kicker: "About Sanyang", h1: "We make <b>what we sell</b>", lede: `For more than 25 years Sanyang has manufactured kitchen and bathroom cabinetry for builders, developers and retailers. Today we ship more than 500 containers a month to the United States, and supply projects across the UK and Ireland${m.key === "ae" ? " and the UAE" : ""}.`, trail: [["About"]], img: "sy-fac2" },
+    hero: { kicker: "About Sanyang", h1: "We make <b>what we sell</b>", lede: `For more than 25 years Sanyang has manufactured kitchen and bathroom cabinetry for builders, developers and retailers. Today we ship more than 500 containers a month to the United States, and now bring the same manufacturing to the trade in ${m.key === "ae" ? "the UAE, the UK and Ireland" : "the UK and Ireland"}.`, trail: [["About"]], img: "sy-fac2" },
     preload: preload("sy-fac2"),
     schema: [bc(m, [["About", "/about/"]]), { "@type": "AboutPage" }],
     body: `${statsBand(m)}
@@ -327,6 +327,29 @@ ${ticks(["Door samples from our 16 collections, from painted solid-wood shaker t
   }];
 }
 
+function press(m) {
+  const uk = m.key === "uk";
+  const logos = [["sy-logo.png", "Sanyang logo (PNG)"], ["logo-dark.png", "Sanyang logo, dark (PNG)"], ["logo-light.png", "Sanyang logo, light (PNG)"], ["mark-gold.png", "Sanyang mark, gold (PNG)"]];
+  return {
+    id: "press", path: "/press/", nav: "about",
+    title: t(m, { uk: "Press and Media: Sanyang Cabinetry UK", ae: "Press and Media: Sanyang Cabinetry UAE" }),
+    description: t(m, { uk: "Press information for Sanyang Cabinetry: company facts, spokesperson, logos, images and our UK rental kitchen cost report. Media enquiries welcome.", ae: "Press information for Sanyang Cabinetry in the UAE: company facts, spokesperson, logos, images and Livingstone Baths. Media enquiries welcome." }),
+    hero: { kicker: "Press", h1: "Press and <b>media</b>", lede: "Facts, images and comment for journalists, editors and analysts.", trail: [["About", "/about/"], ["Press"]] },
+    schema: [bc(m, [["About", "/about/"], ["Press", "/press/"]])],
+    body: `${section("", `<div class="split"><div class="prose"><p class="kicker">About us</p><h2 class="mt0">Company <b>boilerplate</b></h2>
+<p>Sanyang Cabinetry is a kitchen and bathroom cabinet manufacturer with ${m.proof.years} years of experience and its own factories in China, Vietnam and Thailand. It ships more than ${m.proof.containers.replace("+", "")} containers of cabinetry a month to the United States. ${uk ? "Sanyang Cabinetry Limited supplies housebuilders, developers, contractors and the kitchen trade in the UK and Ireland, factory-direct. It is also the authorised UK wholesale distributor of Livingstone Baths, composite stone baths and basins handcrafted in Cape Town." : `${m.company.legalName} in Dubai designs, manufactures and supplies kitchens, wardrobes, vanities and doors for developers, contractors and designers, and is the authorised distributor of Livingstone Baths for the UAE and the Gulf.`} Production is certified to ISO 9001:2015, with FSC-certified timber available and E1 / CARB Phase 2 boards.</p>
+<h2>Spokesperson</h2>
+<p><strong>Mohamed Yusuf</strong>, Director, Sanyang Cabinetry. Available for comment on kitchen costs and specification, ${uk ? "build-to-rent and housing fit-out" : "residential and hospitality fit-out"}, factory-direct supply, and importing furniture from Asia.</p>
+<h2>Media enquiries</h2>
+<p>Email <a href="mailto:${m.email}?subject=Media%20enquiry">${m.email}</a> with "Media enquiry" in the subject line. We reply the same working day.</p></div>
+<div><div class="card"><h3>Key facts</h3><div class="mt1">${ticks([`${m.proof.years} years manufacturing kitchen and bathroom cabinetry`, `More than ${m.proof.containers.replace("+", "")} containers a month shipped to the US`, `Own factories in China, Vietnam and Thailand`, `ISO 9001:2015, FSC timber available, E1 / CARB Phase 2 boards`, `${m.proof.warrantyYears}-year warranty on every cabinet`, `Authorised ${uk ? "UK" : "UAE and Gulf"} distributor of Livingstone Baths`])}</div></div></div></div>`)}
+${uk ? section("cream", `${head("Research", "UK rental kitchen <b>cost report</b>")}<div class="prose"><p>Our quarterly report brings together official figures on build costs, housing supply and build-to-rent investment, with commentary on what they mean for kitchens in rented homes. Journalists are welcome to use the figures and quotes with a link to the report.</p><p class="mt1"><a class="tlink" href="/journal/uk-rental-kitchen-cost-report/">Read the report →</a></p></div>`) : ""}
+${section("", `${head("Downloads", "Logos and <b>images</b>")}<div class="grid g4">${logos.map(([f, l]) => `<a class="card" href="/img/logo/${f}" download><h3>${l}</h3><p>Download</p></a>`).join("")}</div>
+<p class="mt2">High-resolution photographs of our kitchens, factories and Livingstone baths are available on request. See also our <a href="/gallery/">gallery</a> and <a href="/livingstone-baths/">Livingstone Baths</a>.</p>`)}
+${ctaBand(m)}`,
+  };
+}
+
 export function pages(m) {
-  return [sectorsHub(m), ...SECTORS[m.key].map(s => sectorPage(m, s)), about(m), factories(m), howItWorks(m), design(m), shipping(m), quality(m), warranty(m), faqPage(m), contact(m), ...showroom(m), gallery(m), ...locations(m), ...legal(m)];
+  return [sectorsHub(m), ...SECTORS[m.key].map(s => sectorPage(m, s)), about(m), factories(m), howItWorks(m), design(m), shipping(m), quality(m), warranty(m), faqPage(m), contact(m), press(m), ...showroom(m), gallery(m), ...locations(m), ...legal(m)];
 }

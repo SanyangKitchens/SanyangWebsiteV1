@@ -41,7 +41,7 @@ ${section("", `<div class="split"><div>
   })}</p>
 ${ticks(t(m, {
     uk: ["Factory-direct pricing, with no distributor margin", "Whole-site packages: kitchens, vanities, wardrobes and doors", "UK modular sizes and an order code for every item", "Plot-labelled cartons and phased container loading", `${m.proof.warrantyYears}-year warranty on every cabinet`],
-    ae: ["Results first: 500+ containers a month to the US, projects across the UK and Ireland", "In-house designers: measurement, 3D visuals and shop drawings", "Very flexible payment terms, structured around your milestones", "Kitchens, wardrobes, vanities and internal doors from one factory", `${m.proof.warrantyYears}-year warranty on every cabinet`],
+    ae: ["Results first: 500+ containers a month to the US", "In-house designers: measurement, 3D visuals and shop drawings", "Very flexible payment terms, structured around your milestones", "Kitchens, wardrobes, vanities and internal doors from one factory", `${m.proof.warrantyYears}-year warranty on every cabinet`],
   }))}
 <div class="btns">${btn("/about/", "Our story", "btn")}${btn("/our-factories/", "Inside our factories", "btn")}</div>
 </div><div class="ph">${picture("sy-factory", { alt: "Aerial view of a Sanyang cabinet factory", sizes: "(max-width:860px) 100vw, 50vw" })}</div></div>`)}
