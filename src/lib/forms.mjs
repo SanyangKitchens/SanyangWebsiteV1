@@ -66,7 +66,8 @@ ${area("Registered address", "registered_address", { req: true, auto: "street-ad
 ${field("Directors (full names)", "directors", { req: true, full: true })}
 ${select("Years trading", "years_trading", ["Under 1 year", "1 to 2 years", "2 to 5 years", "5 to 10 years", "Over 10 years"])}
 ${select("Annual turnover", "turnover", ["Under £250,000", "£250,000 to £1 million", "£1 million to £5 million", "£5 million to £10 million", "Over £10 million"])}
-${field("VAT number", "vat_number", { ph: "GB", full: true })}
+${select("Number of employees", "employees", ["1 to 5", "6 to 10", "11 to 25", "26 to 50", "51 to 100", "Over 100"])}
+${field("VAT number", "vat_number", { ph: "GB" })}
 ${part(2, "Main contact")}
 ${field("Your name", "name", { req: true, auto: "name" })}
 ${field("Your position", "position", { req: true, auto: "organization-title", ph: "e.g. Director" })}

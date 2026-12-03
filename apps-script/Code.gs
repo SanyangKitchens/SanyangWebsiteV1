@@ -17,7 +17,7 @@
 const TABS = {
   enquiry: { name: "Enquiries", columns: ["submitted_at", "site", "name", "company", "email", "phone", "buyer_type", "quantity", "location", "timing", "products", "message", "marketing", "page"] },
   catalogue: { name: "Catalogue requests", columns: ["submitted_at", "site", "name", "company", "email", "buyer_type", "marketing", "page"] },
-  kyc: { name: "Trade account KYC", columns: ["submitted_at", "company_name", "company_number", "registered_address", "directors", "years_trading", "turnover", "vat_number", "name", "position", "email", "phone", "adverse_history", "notes", "consent", "page"] },
+  kyc: { name: "Trade account KYC", columns: ["submitted_at", "company_name", "company_number", "registered_address", "directors", "years_trading", "turnover", "employees", "vat_number", "name", "position", "email", "phone", "adverse_history", "notes", "consent", "page"] },
 };
 const SITE = { uk: { name: "Sanyang Cabinetry", url: "sanyang.co.uk", phone: "+44 7955 170009" }, ae: { name: "Sanyang Cabinetry UAE", url: "sanyang.ae", phone: "+971 50 473 7446", from: "sales@sanyang.ae" } };
 
