@@ -1,5 +1,6 @@
 /**
- * Sanyang website forms (sanyang.co.uk and sanyang.ae): saves each form to a tab of this Google Sheet,
+ * Sanyang website forms (sanyang.co.uk and sanyang.ae): saves each form to a tab of this Google Sheet
+ * ("Enquiries", "Catalogue requests", "Trade account KYC"),
  * emails the sales inbox for that site and sends the enquirer a confirmation.
  *
  * Set up (about 5 minutes), signed in as sales@sanyang.co.uk:
@@ -16,6 +17,7 @@
 const TABS = {
   enquiry: { name: "Enquiries", columns: ["submitted_at", "site", "name", "company", "email", "phone", "buyer_type", "quantity", "location", "timing", "products", "message", "marketing", "page"] },
   catalogue: { name: "Catalogue requests", columns: ["submitted_at", "site", "name", "company", "email", "buyer_type", "marketing", "page"] },
+  kyc: { name: "Trade account KYC", columns: ["submitted_at", "company_name", "company_number", "registered_address", "directors", "years_trading", "turnover", "employees", "vat_number", "name", "position", "email", "phone", "adverse_history", "notes", "consent", "page"] },
 };
 const SITE = { uk: { name: "Sanyang Cabinetry", url: "sanyang.co.uk", phone: "+44 7955 170009" }, ae: { name: "Sanyang Cabinetry UAE", url: "sanyang.ae", phone: "+971 50 473 7446", from: "sales@sanyang.ae" } };
 
@@ -33,16 +35,27 @@ function doPost(e) {
 
   const site = SITE[r.site] || SITE.uk;
   const notify = props.getProperty(r.site === "ae" ? "NOTIFY_AE" : "NOTIFY_UK");
-  const subject = r.form === "catalogue" ? `Catalogue request: ${r.name}, ${r.company} (${site.url})` : `New enquiry: ${r.company || r.name} (${r.quantity || "size not given"}) via ${site.url}`;
+  const subject = r.form === "catalogue" ? `Catalogue request: ${r.name}, ${r.company} (${site.url})`
+    : r.form === "kyc" ? `Trade account KYC: ${r.company_name} (${r.company_number})`
+    : `New enquiry: ${r.company || r.name} (${r.quantity || "size not given"}) via ${site.url}`;
   const lines = Object.keys(r).filter(k => r[k] && k !== "form").map(k => `${k.replace(/_/g, " ")}: ${r[k]}`);
   if (notify) MailApp.sendEmail({ to: notify, replyTo: r.email, subject, body: lines.join("\n") + `\n\nSheet: ${SpreadsheetApp.getActive().getUrl()}` });
-  const confirm = r.form === "catalogue"
+  const confirm = r.form === "kyc"
+    ? `Dear ${r.name},
+
+Thank you for sending the company details for ${r.company_name}. We will verify them and confirm your trade account in writing. If we need anything else, we will email you.
+
+Sanyang Sales Team
+${site.url}
+Call: ${site.phone}`
+    : r.form === "catalogue"
     ? `Dear ${r.name},\n\nThank you for requesting our trade catalogue. A member of the team will email it to you shortly.\n\nSanyang Sales Team\n${site.url}\nWhatsApp / call: ${site.phone}`
     : `Dear ${r.name},\n\nThank you for your enquiry. Here is what happens next:\n\n1. A member of our sales team will reply within one working day. We won't call unless you ask us to.\n2. When you are ready, reply to this email with any drawings, ${r.site === "ae" ? "floor plans or a BOQ" : "house types or a unit schedule"}. Rough is fine.\n3. We send you an itemised ${r.site === "ae" ? "proposal" : "quotation"}, with sample doors to approve before anything is made.\n\nSanyang Sales Team\n${site.url}\nWhatsApp / call: ${site.phone}`;
   const opts = { name: "Sanyang Sales Team" };
   if (site.from && GmailApp.getAliases().indexOf(site.from) !== -1) opts.from = site.from;
   else if (notify) opts.replyTo = notify;
-  GmailApp.sendEmail(r.email, r.form === "catalogue" ? "Your Sanyang catalogue request" : "We have your enquiry", confirm, opts);
+  const confirmSubject = { catalogue: "Your Sanyang catalogue request", kyc: "We have your company details" }[r.form] || "We have your enquiry";
+  GmailApp.sendEmail(r.email, confirmSubject, confirm, opts);
   return reply({ ok: true });
 }
 // Run once from the Apps Script editor: saves the settings and prints FORM_SECRET for Cloudflare.
@@ -52,7 +65,7 @@ function setup() {
   if (!secret) { secret = Utilities.getUuid().replace(/-/g, "") + Utilities.getUuid().replace(/-/g, ""); props.setProperty("FORM_SECRET", secret); }
   if (!props.getProperty("NOTIFY_UK")) props.setProperty("NOTIFY_UK", "sales@sanyang.co.uk");
   if (!props.getProperty("NOTIFY_AE")) props.setProperty("NOTIFY_AE", "sales@sanyang.ae");
-  getTab(TABS.enquiry); getTab(TABS.catalogue);
+  getTab(TABS.enquiry); getTab(TABS.catalogue); getTab(TABS.kyc);
   Logger.log("FORM_SECRET (copy this into Cloudflare): " + secret);
   Logger.log("UAE confirmations from sales@sanyang.ae: " + (GmailApp.getAliases().indexOf("sales@sanyang.ae") !== -1 ? "yes" : "no, alias not found, they will come from this account"));
 }

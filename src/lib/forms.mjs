@@ -49,3 +49,34 @@ ${select("You are a", "buyer_type", buyerTypes(m), { full: true })}
 ${human()}<div class="full"><button class="btn primary" type="submit">Send me the catalogue</button></div>
 </form><div class="form-status" role="status" aria-live="polite"></div>`;
 }
+
+// Trade account KYC (UK only, unlisted): the company details we verify before opening a trade account,
+// and no more. No bank details, no personal finances, no file uploads.
+const area = (label, name, { req = false, rows = 2, ph = "", auto = "" } = {}) =>
+  `<div class="full"><label for="f-${name}">${label}${req ? "" : " <small>(optional)</small>"}</label><textarea id="f-${name}" name="${name}" rows="${rows}"${req ? " required" : ""}${ph ? ` placeholder="${esc(ph)}"` : ""}${auto ? ` autocomplete="${auto}"` : ""}></textarea></div>`;
+const part = (n, title, note = "") => `<div class="full form-part${n === 1 ? " first" : ""}"><p class="kicker">Part ${n}</p><h2>${title}</h2>${note ? `<p class="form-note">${note}</p>` : ""}</div>`;
+
+export function kycForm(m) {
+  return `<form class="form" method="post" action="/api/submit" data-ajax data-ok="Thank you, we have your details. You will get a confirmation email now, and we will be in touch once your trade account is set up. Questions in the meantime: ${m.email}.">
+${hidden(m, "kyc")}
+${part(1, "Company details")}
+${field("Registered company name", "company_name", { req: true, auto: "organization" })}
+${field("Companies House number", "company_number", { req: true, ph: "e.g. 12345678" })}
+${area("Registered address", "registered_address", { req: true, auto: "street-address" })}
+${field("Directors (full names)", "directors", { req: true, full: true })}
+${select("Years trading", "years_trading", ["Under 1 year", "1 to 2 years", "2 to 5 years", "5 to 10 years", "Over 10 years"])}
+${select("Annual turnover", "turnover", ["Under £250,000", "£250,000 to £1 million", "£1 million to £5 million", "£5 million to £10 million", "Over £10 million"])}
+${select("Number of employees", "employees", ["1 to 5", "6 to 10", "11 to 25", "26 to 50", "51 to 100", "Over 100"])}
+${field("VAT number", "vat_number", { ph: "GB" })}
+${part(2, "Main contact")}
+${field("Your name", "name", { req: true, auto: "name" })}
+${field("Your position", "position", { req: true, auto: "organization-title", ph: "e.g. Director" })}
+${field("Email", "email", { type: "email", req: true, auto: "email" })}
+${field("Phone", "phone", { type: "tel", req: true, auto: "tel", ph: "+44" })}
+${part(3, "Declaration")}
+${select("In the last six years, has the company or any director had a County Court Judgment or insolvency?", "adverse_history", ["No", "Yes (give brief details below)"], { full: true })}
+${area("Anything else we should know?", "notes", { ph: "Optional" })}
+<div class="full checks stack"><label><input type="checkbox" name="consent" value="yes" required> I am authorised to give these details for the company and they are correct. ${m.company.legalName} may verify them with Companies House, credit reference agencies and its insurers.</label></div>
+${human()}<div class="full"><button class="btn primary" type="submit">Submit company details</button> <p class="form-note mt1">Takes about two minutes. We use these details only to set up and run your trade account. See our <a href="/privacy/">privacy notice</a>.</p></div>
+</form><div class="form-status" role="status" aria-live="polite"></div>`;
+}

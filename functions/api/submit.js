@@ -12,6 +12,11 @@
 const FORMS = {
   enquiry: { fields: ["site", "page", "name", "company", "email", "phone", "buyer_type", "quantity", "location", "timing", "products", "message", "marketing"], required: ["name", "email", "message"] },
   catalogue: { fields: ["site", "page", "name", "company", "email", "buyer_type", "marketing"], required: ["name", "company", "email"] },
+  // Trade account KYC (/kyc/, UK only).
+  kyc: {
+    fields: ["site", "page", "company_name", "company_number", "registered_address", "directors", "years_trading", "turnover", "employees", "vat_number", "name", "position", "email", "phone", "adverse_history", "notes", "consent"],
+    required: ["company_name", "company_number", "registered_address", "directors", "years_trading", "turnover", "employees", "name", "position", "email", "phone", "adverse_history", "consent"],
+  },
 };
 const MULTI = new Set(["products"]);
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;

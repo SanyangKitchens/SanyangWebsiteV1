@@ -4,7 +4,7 @@ import { collectionCard, ticks, statsBand, certs, steps, section, head, faqList,
 import { COLLECTIONS, COMPLIANCE } from "../data/collections.mjs";
 import { SECTORS } from "../data/sectors.mjs";
 import { FAQ } from "../data/faq.mjs";
-import { enquiryForm } from "../lib/forms.mjs";
+import { enquiryForm, kycForm } from "../lib/forms.mjs";
 
 const bc = (m, items) => breadcrumbSchema(m, items);
 
@@ -350,6 +350,22 @@ ${ctaBand(m)}`,
   };
 }
 
+// Trade account KYC. UK only, unlisted: noindex, left out of the sitemaps and not linked from any page.
+// The sales team sends the link to new trade customers.
+function tradeAccountKyc(m) {
+  if (m.key !== "uk") return [];
+  return [{
+    id: "kyc", path: "/kyc/", nav: "", noindex: true, unlisted: true,
+    title: "Trade Account Opening: Know Your Customer (KYC)",
+    description: "Company details for opening a trade account with Sanyang Cabinetry Limited.",
+    hero: { kicker: "Trade accounts", h1: "Know your customer <b>(KYC)</b>", lede: "Before we open a trade account, we confirm a few standard details about your company. It takes about two minutes, with no documents to upload.", trail: [["Trade account KYC"]] },
+    body: section("", `<div class="contact-grid"><div>${kycForm(m)}</div>
+<aside><div class="card"><h3>Why we ask</h3><p>We verify every trade customer before opening an account. It is standard due diligence, and it keeps your account details and orders secure.</p></div>
+<div class="card mt1"><h3>What happens next</h3><ol class="mt1" style="padding-left:20px;margin:0"><li>We confirm we have your details by email.</li><li>We verify them with Companies House.</li><li>We confirm your trade account in writing.</li></ol></div>
+<div class="cbox mt1"><h3>Questions?</h3><a href="mailto:${m.email}">${MAIL}${m.email}</a><a href="tel:${m.phoneHref}">${PHONE}${m.phone}</a></div></aside></div>`),
+  }];
+}
+
 export function pages(m) {
-  return [sectorsHub(m), ...SECTORS[m.key].map(s => sectorPage(m, s)), about(m), factories(m), howItWorks(m), design(m), shipping(m), quality(m), warranty(m), faqPage(m), contact(m), press(m), ...showroom(m), gallery(m), ...locations(m), ...legal(m)];
+  return [sectorsHub(m), ...SECTORS[m.key].map(s => sectorPage(m, s)), about(m), factories(m), howItWorks(m), design(m), shipping(m), quality(m), warranty(m), faqPage(m), contact(m), press(m), ...showroom(m), gallery(m), ...locations(m), ...legal(m), ...tradeAccountKyc(m)];
 }
