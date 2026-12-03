@@ -83,6 +83,17 @@
     });
   });
 
+  // "Add another" buttons: show the next hidden row in the group; hide the button when none are left.
+  $$("[data-more]").forEach(function (group) {
+    var add = $("[data-add]", group);
+    if (!add) return;
+    add.addEventListener("click", function () {
+      var next = $$(".dir-row", group).filter(function (r) { return r.hidden; })[0];
+      if (next) { next.hidden = false; $("input", next).focus(); }
+      if (!$$(".dir-row", group).some(function (r) { return r.hidden; })) add.hidden = true;
+    });
+  });
+
   // Gentle reveal on scroll
   if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { rootMargin: "0px 0px -8% 0px" });

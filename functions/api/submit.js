@@ -18,7 +18,8 @@ const FORMS = {
     required: ["company_name", "company_number", "registered_address", "directors", "years_trading", "turnover", "employees", "name", "position", "email", "phone", "adverse_history", "consent"],
   },
 };
-const MULTI = new Set(["products"]);
+const MULTI = new Set(["products", "directors"]);
+const JOIN = { directors: "; " };  // director names can contain commas
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const LINK = /(https?:\/\/|www\.|\b[a-z0-9-]+\.(?:com|net|org|info|xyz|top|site|online|ru|io|biz)\b\/?)/gi;
 // Pitches that kitchen buyers never send. Matched as whole words, case-insensitive.
@@ -71,7 +72,7 @@ export async function onRequestPost({ request, env }) {
   const record = { form: type, submitted_at: new Date().toISOString() };
   for (const f of spec.fields) {
     const values = MULTI.has(f) ? data.getAll(f) : [data.get(f) ?? ""];
-    record[f] = values.map(v => String(v).trim().slice(0, 4000)).filter(Boolean).join(", ");
+    record[f] = values.map(v => String(v).trim().slice(0, 4000)).filter(Boolean).join(JOIN[f] || ", ");
   }
   if (spec.required.some(f => !record[f])) return reply(400, "Please fill in every required field.");
   if (!EMAIL.test(record.email)) return reply(400, "Please check your email address.");
