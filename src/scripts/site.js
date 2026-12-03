@@ -59,9 +59,19 @@
       fetch(form.action, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } })
         .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { if (!r.ok || !d.ok) throw new Error(d.error || "x"); }); })
         .then(function () {
-          status.textContent = form.getAttribute("data-ok");
+          // Replace the form with a clear thank-you panel and bring it into view.
+          var panel = document.createElement("div");
+          panel.className = "thanks";
+          panel.innerHTML = '<span class="thanks-tick" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><h2></h2><p></p><a class="btn primary" href="/">Back to the homepage</a>';
+          $("h2", panel).textContent = form.getAttribute("data-ok-title") || "Thank you";
+          $("p", panel).textContent = form.getAttribute("data-ok");
+          status.textContent = "";
+          status.appendChild(panel);
           status.className = "form-status ok";
           form.hidden = true;
+          status.setAttribute("tabindex", "-1");
+          status.scrollIntoView({ behavior: "smooth", block: "center" });
+          status.focus({ preventScroll: true });
           if (window.gtag) window.gtag("event", "generate_lead", { form: $("input[name=form]", form).value });
         })
         .catch(function () {

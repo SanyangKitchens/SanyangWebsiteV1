@@ -25,7 +25,7 @@ export function enquiryForm(m) {
     uk: [["A reply within one working day", "From our sales team, by email. We won't call unless you ask us to."], ["Send drawings when you are ready", "Reply to our email or WhatsApp us. House types or a unit schedule is enough to start."], ["An itemised quotation", "Priced by order code, with sample doors for you and your client to sign off before anything is made."]],
     ae: [["A reply within one working day", "By email or WhatsApp, whichever you prefer. We won't call unless you ask us to."], ["A short chat or a site visit", "If it helps, our designers visit the site, measure and talk through the style you have in mind."], ["A proposal with drawings and samples", "Layouts, an itemised proposal and sample doors to approve before anything is made."]],
   });
-  return `<form class="form" method="post" action="/api/submit" data-ajax data-ok="Thank you, we have your enquiry. You will get a confirmation email now and a reply from our team within one working day. To send drawings, reply to that email or WhatsApp them to ${m.whatsappDisplay}.">
+  return `<form class="form" method="post" action="/api/submit" data-ajax data-ok-title="Thank you, we have your enquiry" data-ok="You will get a confirmation email now and a reply from our team within one working day. To send drawings, reply to that email or WhatsApp them to ${m.whatsappDisplay}.">
 ${hidden(m, "enquiry")}
 ${field("Your name", "name", { req: true, auto: "name" })}
 ${field("Email", "email", { type: "email", req: true, auto: "email" })}
@@ -39,7 +39,7 @@ ${human()}<div class="full"><button class="btn primary" type="submit">${t(m, { u
 }
 
 export function catalogueForm(m) {
-  return `<form class="form" method="post" action="/api/submit" data-ajax data-ok="Thank you. We will email the catalogue to you shortly.">
+  return `<form class="form" method="post" action="/api/submit" data-ajax data-ok-title="Thank you, your request is in" data-ok="We will email the catalogue to you shortly.">
 ${hidden(m, "catalogue")}
 ${field("Your name", "name", { req: true, auto: "name", full: true })}
 ${field("Company", "company", { req: true, auto: "organization", full: true })}
@@ -57,7 +57,7 @@ const area = (label, name, { req = false, rows = 2, ph = "", auto = "" } = {}) =
 const part = (n, title, note = "") => `<div class="full form-part${n === 1 ? " first" : ""}"><p class="kicker">Part ${n}</p><h2>${title}</h2>${note ? `<p class="form-note">${note}</p>` : ""}</div>`;
 
 export function kycForm(m) {
-  return `<form class="form" method="post" action="/api/submit" data-ajax data-ok="Thank you, we have your details. You will get a confirmation email now, and we will be in touch once your trade account is set up. Questions in the meantime: ${m.email}.">
+  return `<form class="form" method="post" action="/api/submit" data-ajax data-ok-title="Thank you, your details are submitted" data-ok="We have sent a confirmation to your email. Our team will be in touch once your trade account is set up. Any questions in the meantime: ${m.email}.">
 ${hidden(m, "kyc")}
 ${part(1, "Company details")}
 ${field("Registered company name", "company_name", { req: true, auto: "organization" })}
