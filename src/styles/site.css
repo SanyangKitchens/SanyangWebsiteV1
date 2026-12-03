@@ -377,7 +377,12 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-of
 .hp{position:absolute;left:-9999px}
 .form-note{font-size:13px;color:var(--muted)}
 .form-status{grid-column:1/-1;padding:16px 18px;display:none}
-.form-status.ok{display:block;background:#EAF3EA;border-left:3px solid #3C7A41}
+.form-status.ok{display:block;padding:0}
+.thanks{text-align:center;background:#fff;border:1px solid var(--sand2);border-top:4px solid #3C7A41;padding:56px 28px}
+.thanks-tick{display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:#EAF3EA;color:#3C7A41;margin-bottom:18px}
+.thanks h2{font-size:32px;margin:0 0 12px}
+.thanks p{max-width:34em;margin:0 auto 26px;color:var(--ink2)}
+.form-status:focus{outline:0}
 .form-status.err{display:block;background:#F8E9E4;border-left:3px solid var(--brown)}
 @media (max-width:620px){.form{grid-template-columns:1fr}}
 textarea[rows="3"]{min-height:96px}
@@ -484,3 +489,4 @@ textarea[rows="3"]{min-height:96px}
 .checks.stack label{align-items:flex-start;font-size:14px;line-height:1.5}
 .checks.stack input{margin-top:4px;flex:none}
 textarea[rows="2"]{min-height:72px}
+.form[hidden]{display:none!important}
