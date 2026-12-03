@@ -50,16 +50,16 @@ ${human()}<div class="full"><button class="btn primary" type="submit">Send me th
 </form><div class="form-status" role="status" aria-live="polite"></div>`;
 }
 
-// Trade credit account application (UK only, unlisted). Asks what a trade credit insurer needs to set a
-// limit, and no more: no bank account numbers, no personal finances, no file uploads.
+// Trade account KYC (UK only, unlisted): the company details we verify before opening a trade account,
+// and no more. No bank details, no personal finances, no file uploads.
 const area = (label, name, { req = false, rows = 2, ph = "", auto = "" } = {}) =>
   `<div class="full"><label for="f-${name}">${label}${req ? "" : " <small>(optional)</small>"}</label><textarea id="f-${name}" name="${name}" rows="${rows}"${req ? " required" : ""}${ph ? ` placeholder="${esc(ph)}"` : ""}${auto ? ` autocomplete="${auto}"` : ""}></textarea></div>`;
 const part = (n, title, note = "") => `<div class="full form-part${n === 1 ? " first" : ""}"><p class="kicker">Part ${n}</p><h2>${title}</h2>${note ? `<p class="form-note">${note}</p>` : ""}</div>`;
 
-export function creditForm(m) {
-  return `<form class="form" method="post" action="/api/submit" data-ajax data-ok="Thank you, we have your application. You will get a confirmation email now. We will be in touch once it has been reviewed, usually within five working days. Questions in the meantime: ${m.email}.">
-${hidden(m, "credit")}
-${part(1, "Your business")}
+export function kycForm(m) {
+  return `<form class="form" method="post" action="/api/submit" data-ajax data-ok="Thank you, we have your details. You will get a confirmation email now, and we will be in touch once your trade account is set up. Questions in the meantime: ${m.email}.">
+${hidden(m, "kyc")}
+${part(1, "Company details")}
 ${field("Registered company name", "company_name", { req: true, auto: "organization" })}
 ${field("Companies House number", "company_number", { req: true, ph: "e.g. 12345678" })}
 ${area("Registered address", "registered_address", { req: true, auto: "street-address" })}
@@ -67,21 +67,15 @@ ${field("Directors (full names)", "directors", { req: true, full: true })}
 ${select("Years trading", "years_trading", ["Under 1 year", "1 to 2 years", "2 to 5 years", "5 to 10 years", "Over 10 years"])}
 ${select("Annual turnover", "turnover", ["Under £250,000", "£250,000 to £1 million", "£1 million to £5 million", "£5 million to £10 million", "Over £10 million"])}
 ${field("VAT number", "vat_number", { ph: "GB", full: true })}
-${part(2, "Your details")}
+${part(2, "Main contact")}
 ${field("Your name", "name", { req: true, auto: "name" })}
 ${field("Your position", "position", { req: true, auto: "organization-title", ph: "e.g. Director" })}
 ${field("Email", "email", { type: "email", req: true, auto: "email" })}
 ${field("Phone", "phone", { type: "tel", req: true, auto: "tel", ph: "+44" })}
-${part(3, "The account you need")}
-${select("Expected monthly spend", "monthly_spend", ["Under £10,000", "£10,000 to £25,000", "£25,000 to £50,000", "£50,000 to £100,000", "Over £100,000"])}
-${field("Credit limit requested (£)", "credit_limit", { req: true, ph: "e.g. 25,000" })}
-${select("Payment terms requested", "payment_terms", ["30 days from invoice", "30 days end of month", "60 days end of month", "Other (say in the notes below)"], { full: true })}
-${field("Your bank", "bank_name", { req: true, ph: "e.g. Barclays" })}
-${field("One trade supplier we can ask for a reference", "trade_reference", { req: true, ph: "Company, contact name and email or phone" })}
-${part(4, "Declaration")}
-${select("In the last six years, has the business or any director had a County Court Judgment or insolvency?", "adverse_history", ["No", "Yes (give brief details below)"], { full: true })}
+${part(3, "Declaration")}
+${select("In the last six years, has the company or any director had a County Court Judgment or insolvency?", "adverse_history", ["No", "Yes (give brief details below)"], { full: true })}
 ${area("Anything else we should know?", "notes", { ph: "Optional" })}
-<div class="full checks stack"><label><input type="checkbox" name="consent" value="yes" required> I am authorised to apply for this business and the details are correct. ${m.company.legalName} may run a business credit check, contact the reference above and share this application with its trade credit insurer.</label></div>
-${human()}<div class="full"><button class="btn primary" type="submit">Send my application</button> <p class="form-note mt1">Takes about three minutes. Credit accounts are subject to approval. We use these details only to assess and run your account. See our <a href="/privacy/">privacy notice</a>.</p></div>
+<div class="full checks stack"><label><input type="checkbox" name="consent" value="yes" required> I am authorised to give these details for the company and they are correct. ${m.company.legalName} may verify them with Companies House, credit reference agencies and its insurers.</label></div>
+${human()}<div class="full"><button class="btn primary" type="submit">Submit company details</button> <p class="form-note mt1">Takes about two minutes. We use these details only to set up and run your trade account. See our <a href="/privacy/">privacy notice</a>.</p></div>
 </form><div class="form-status" role="status" aria-live="polite"></div>`;
 }
