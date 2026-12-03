@@ -12,6 +12,11 @@
 const FORMS = {
   enquiry: { fields: ["site", "page", "name", "company", "email", "phone", "buyer_type", "quantity", "location", "timing", "products", "message", "marketing"], required: ["name", "email", "message"] },
   catalogue: { fields: ["site", "page", "name", "company", "email", "buyer_type", "marketing"], required: ["name", "company", "email"] },
+  // Trade credit account application (/trade-credit-application/, UK only).
+  credit: {
+    fields: ["site", "page", ...["company_name", "company_type", "company_number", "vat_number", "years_trading", "registered_address", "trading_address", "company_website", "nature_of_business", "directors", "parent_company", "turnover", "employees", "name", "position", "email", "phone", "accounts_email", "monthly_spend", "credit_limit", "payment_terms", "po_required", "bank_name", "bank_since", "ref1_company", "ref1_contact", "ref1_details", "ref2_company", "ref2_contact", "ref2_details", "adverse_history", "notes", "consent_credit_check", "declaration"]],
+    required: ["company_name", "company_type", "years_trading", "registered_address", "nature_of_business", "directors", "turnover", "name", "position", "email", "phone", "monthly_spend", "credit_limit", "payment_terms", "bank_name", "ref1_company", "ref1_contact", "ref1_details", "adverse_history", "consent_credit_check", "declaration"],
+  },
 };
 const MULTI = new Set(["products"]);
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;

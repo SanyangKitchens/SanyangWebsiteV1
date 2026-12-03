@@ -476,3 +476,11 @@ textarea[rows="3"]{min-height:96px}
 .liv-num span{display:block;margin-top:10px;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
 .p-hero.img .btn:not(.primary):not(.wa):not(.gold){color:var(--cream);border-color:rgba(243,236,228,.55)}
 .p-hero.img .btn:not(.primary):not(.wa):not(.gold):hover{background:var(--cream);color:var(--ink)}
+.form-part{margin-top:18px;padding-top:26px;border-top:1px solid var(--sand2)}
+.form-part.first{margin-top:0;padding-top:0;border-top:0}
+.form-part h2{font-size:24px;margin:2px 0 0}
+.form-part .form-note{margin-top:6px}
+.checks.stack{flex-direction:column;gap:12px}
+.checks.stack label{align-items:flex-start;font-size:14px;line-height:1.5}
+.checks.stack input{margin-top:4px;flex:none}
+textarea[rows="2"]{min-height:72px}
