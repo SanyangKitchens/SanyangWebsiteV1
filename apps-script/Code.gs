@@ -17,7 +17,7 @@
 const TABS = {
   enquiry: { name: "Enquiries", columns: ["submitted_at", "site", "name", "company", "email", "phone", "buyer_type", "quantity", "location", "timing", "products", "message", "marketing", "page"] },
   catalogue: { name: "Catalogue requests", columns: ["submitted_at", "site", "name", "company", "email", "buyer_type", "marketing", "page"] },
-  credit: { name: "Credit applications", columns: ["submitted_at", ...["company_name", "company_type", "company_number", "vat_number", "years_trading", "registered_address", "trading_address", "company_website", "nature_of_business", "directors", "parent_company", "turnover", "employees", "name", "position", "email", "phone", "accounts_email", "monthly_spend", "credit_limit", "payment_terms", "po_required", "bank_name", "bank_since", "ref1_company", "ref1_contact", "ref1_details", "ref2_company", "ref2_contact", "ref2_details", "adverse_history", "notes", "consent_credit_check", "declaration"], "page"] },
+  credit: { name: "Credit applications", columns: ["submitted_at", "company_name", "company_number", "registered_address", "directors", "years_trading", "turnover", "vat_number", "name", "position", "email", "phone", "monthly_spend", "credit_limit", "payment_terms", "bank_name", "trade_reference", "adverse_history", "notes", "consent", "page"] },
 };
 const SITE = { uk: { name: "Sanyang Cabinetry", url: "sanyang.co.uk", phone: "+44 7955 170009" }, ae: { name: "Sanyang Cabinetry UAE", url: "sanyang.ae", phone: "+971 50 473 7446", from: "sales@sanyang.ae" } };
 
@@ -41,7 +41,7 @@ function doPost(e) {
   const lines = Object.keys(r).filter(k => r[k] && k !== "form").map(k => `${k.replace(/_/g, " ")}: ${r[k]}`);
   if (notify) MailApp.sendEmail({ to: notify, replyTo: r.email, subject, body: lines.join("\n") + `\n\nSheet: ${SpreadsheetApp.getActive().getUrl()}` });
   const confirm = r.form === "credit"
-    ? `Dear ${r.name},\n\nThank you for your trade credit account application for ${r.company_name}. We have everything we need to start.\n\nWe will run a standard business credit check, contact your references and confirm your credit limit and terms in writing, usually within five working days. If we need anything else, we will email you.\n\nSanyang Sales Team\n${site.url}\nCall: ${site.phone}`
+    ? `Dear ${r.name},\n\nThank you for your trade credit account application for ${r.company_name}. We have everything we need to start.\n\nWe will run a standard business credit check, contact your reference and confirm your credit limit and terms in writing, usually within five working days. If we need anything else, we will email you.\n\nSanyang Sales Team\n${site.url}\nCall: ${site.phone}`
     : r.form === "catalogue"
     ? `Dear ${r.name},\n\nThank you for requesting our trade catalogue. A member of the team will email it to you shortly.\n\nSanyang Sales Team\n${site.url}\nWhatsApp / call: ${site.phone}`
     : `Dear ${r.name},\n\nThank you for your enquiry. Here is what happens next:\n\n1. A member of our sales team will reply within one working day. We won't call unless you ask us to.\n2. When you are ready, reply to this email with any drawings, ${r.site === "ae" ? "floor plans or a BOQ" : "house types or a unit schedule"}. Rough is fine.\n3. We send you an itemised ${r.site === "ae" ? "proposal" : "quotation"}, with sample doors to approve before anything is made.\n\nSanyang Sales Team\n${site.url}\nWhatsApp / call: ${site.phone}`;

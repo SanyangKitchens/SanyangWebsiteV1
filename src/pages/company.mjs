@@ -358,9 +358,9 @@ function creditApplication(m) {
     id: "credit-application", path: "/trade-credit-application/", nav: "", noindex: true, unlisted: true,
     title: "Trade Credit Account Application",
     description: "Apply for a trade credit account with Sanyang Cabinetry Limited.",
-    hero: { kicker: "Trade accounts", h1: "Trade credit <b>account application</b>", lede: "For trade customers asking for credit terms. It takes about five minutes, and you only need details you already know: no bank account numbers and no documents to upload.", trail: [["Trade credit application"]] },
+    hero: { kicker: "Trade accounts", h1: "Trade credit <b>account application</b>", lede: "For trade customers asking for credit terms. It takes about three minutes: no bank account numbers and no documents to upload.", trail: [["Trade credit application"]] },
     body: section("", `<div class="contact-grid"><div>${creditForm(m)}</div>
-<aside><div class="card"><h3>What happens next</h3><ol class="mt1" style="padding-left:20px;margin:0"><li>We confirm we have your application by email.</li><li>We run a standard business credit check and contact your references.</li><li>Our trade credit insurer sets the limit we can offer.</li><li>We confirm your limit and terms in writing, usually within five working days.</li></ol></div>
+<aside><div class="card"><h3>What happens next</h3><ol class="mt1" style="padding-left:20px;margin:0"><li>We confirm we have your application by email.</li><li>We run a standard business credit check and contact your trade reference.</li><li>Our trade credit insurer sets the limit we can offer.</li><li>We confirm your limit and terms in writing, usually within five working days.</li></ol></div>
 <div class="card mt1"><h3>Good to know</h3><p>A business credit check does not affect anyone's personal credit score. If you have traded for under two years, we may ask for recent management accounts.</p></div>
 <div class="cbox mt1"><h3>Questions?</h3><a href="mailto:${m.email}">${MAIL}${m.email}</a><a href="tel:${m.phoneHref}">${PHONE}${m.phone}</a></div></aside></div>`),
   }];
