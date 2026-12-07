@@ -52,7 +52,7 @@ search for (Search Console queries once available, then trade press, forums and 
 | [x] 2026-12-02 small-flat-kitchen-layout | Kitchen layouts for small UK flats | small flat kitchen layout | Design and trends | /cabinet-units/, /who-we-supply/build-to-rent-and-student/ |
 | [x] 2026-12-03 pre-shipment-inspection-kitchen-cabinets | Pre-shipment inspection: what a kitchen QC report covers | pre shipment inspection kitchen cabinets | Projects and procurement | /quality/, /our-factories/ |
 | [x] 2026-12-04 utility-room-units | Utility rooms from standard kitchen units | utility room units | Design and trends | /cabinet-units/, /colours/ |
-| [ ] | Bathroom vanity units for new builds | bathroom vanity units new build | Buying guides | /bathroom-vanities/ |
+| [x] 2026-12-07 bathroom-vanity-units-new-build | Bathroom vanity units for new builds | bathroom vanity units new build | Buying guides | /bathroom-vanities/ |
 | [ ] | How independent kitchen retailers can buy factory-direct | kitchen supplier for retailers | Buying guides | /who-we-supply/kitchen-retailers-and-distributors/ |
 | [ ] | Damage-free delivery: cartons, pallets and containers | kitchen delivery damage | Projects and procurement | /shipping-and-delivery/ |
 | [ ] | Kitchen colours that help new homes sell | kitchen colours that sell houses | Design and trends | /colours/ |
@@ -117,7 +117,7 @@ search for (Search Console queries once available, then trade press, forums and 
 | [x] 2026-12-02 small-kitchen-design-dubai | Kitchen sizes for Dubai studios and one-bed flats | small kitchen design dubai | Design and trends | /cabinet-units/ |
 | [x] 2026-12-03 dirty-kitchen-design | Majlis, pantry and dirty kitchens in UAE villas | dirty kitchen design | Design and trends | /journal/show-kitchen-vs-working-kitchen-villa-design/ |
 | [x] 2026-12-04 bathroom-vanity-dubai | Bathroom vanities for hotels and serviced apartments | bathroom vanity dubai | Buying guides | /bathroom-vanities/ |
-| [ ] | How building-material merchants can stock kitchens | kitchen cabinets wholesale uae | Buying guides | /who-we-supply/building-material-merchants/ |
+| [x] 2026-12-07 kitchen-cabinets-wholesale-uae | How building-material merchants can stock kitchens | kitchen cabinets wholesale uae | Buying guides | /who-we-supply/building-material-merchants/ |
 | [ ] | Site storage and installation sequencing for joinery | joinery installation sequence | Projects and procurement | /who-we-supply/fit-out-contractors/ |
 | [ ] | Colour palettes for Arabic and modern villa interiors | arabic kitchen design | Design and trends | /colours/ |
 | [ ] | What Abu Dhabi developers ask a kitchen supplier | kitchen cabinets abu dhabi | Market insight | /locations/abu-dhabi/ |
