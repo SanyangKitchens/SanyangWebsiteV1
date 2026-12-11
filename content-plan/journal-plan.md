@@ -56,7 +56,7 @@ search for (Search Console queries once available, then trade press, forums and 
 | [x] 2026-12-08 kitchen-supplier-for-retailers | How independent kitchen retailers can buy factory-direct | kitchen supplier for retailers | Buying guides | /who-we-supply/kitchen-retailers-and-distributors/ |
 | [x] 2026-12-09 kitchen-delivery-damage | Damage-free delivery: cartons, pallets and containers | kitchen delivery damage | Projects and procurement | /shipping-and-delivery/ |
 | [x] 2026-12-10 kitchen-colours-that-sell-houses | Kitchen colours that help new homes sell | kitchen colours that sell houses | Design and trends | /colours/ |
-| [ ] | Supplying kitchens to developers in Ireland | kitchen suppliers Ireland | Market insight | /ireland/ |
+| [x] 2026-12-11 kitchen-suppliers-ireland | Supplying kitchens to developers in Ireland | kitchen suppliers Ireland | Market insight | /ireland/ |
 | [ ] | Solid wood vs MDF kitchen doors | solid wood vs mdf kitchen doors | Materials and construction | /kitchen-cabinets/, /journal/kitchen-door-materials-explained/ |
 | [ ] | Kitchen cornice, pelmet and plinth: a finishing guide | kitchen cornice and pelmet | Buying guides | /panels-and-mouldings/ |
 | [ ] | Corner units compared: blind corner, carousel and LeMans | kitchen corner unit solutions | Buying guides | /cabinet-units/ |
@@ -121,7 +121,7 @@ search for (Search Console queries once available, then trade press, forums and 
 | [x] 2026-12-08 joinery-installation-sequence | Site storage and installation sequencing for joinery | joinery installation sequence | Projects and procurement | /who-we-supply/fit-out-contractors/ |
 | [x] 2026-12-09 arabic-kitchen-design | Colour palettes for Arabic and modern villa interiors | arabic kitchen design | Design and trends | /colours/ |
 | [x] 2026-12-10 kitchen-cabinets-abu-dhabi-developers | What Abu Dhabi developers ask a kitchen supplier | kitchen cabinets abu dhabi | Market insight | /locations/abu-dhabi/ |
-| [ ] | Kitchen suppliers in Sharjah and the northern emirates | kitchen cabinets sharjah | Market insight | /locations/sharjah-and-northern-emirates/ |
+| [x] 2026-12-11 kitchen-cabinets-sharjah | Kitchen suppliers in Sharjah and the northern emirates | kitchen cabinets sharjah | Market insight | /locations/sharjah-and-northern-emirates/ |
 | [ ] | Shop drawings for kitchens: what consultants check | kitchen shop drawings | Projects and procurement | /design-service/ |
 | [ ] | 3D kitchen design: what to expect from visuals | 3d kitchen design dubai | Design and trends | /design-service/ |
 | [ ] | Kitchen cabinet manufacturer vs trader | kitchen cabinet manufacturer uae | Buying guides | /our-factories/, /about/ |
