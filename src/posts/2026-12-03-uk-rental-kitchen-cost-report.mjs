@@ -1,12 +1,12 @@
 export default {
   id: "rental-kitchen-report-uk", markets: ["uk"], category: "Market insight", img: "sy-white-u",
-  published: "2026-12-03", slug: "uk-rental-kitchen-cost-report",
+  published: "2026-12-03", modified: "2026-12-11", slug: "uk-rental-kitchen-cost-report",
   title: "UK Rental Kitchen Cost Report: Winter 2026",
   description: "Build costs, housing supply and build-to-rent investment in the UK, from official data, and what they mean for the cost of a kitchen in a rented home.",
   excerpt: "Construction prices are still rising while new housing output falls. We bring the latest official figures together and explain where the money goes in a rental kitchen.",
   keypoints: [
     "Construction prices rose 3.2% in the 12 months to September 2026 (ONS).",
-    "Private new housing output fell 4.7% in July to September 2026 compared with the quarter before (ONS).",
+    "Private new housing output fell 6.2% in the three months to October 2026 compared with the three months before (ONS).",
     "England added 203,688 homes in 2025-26, down from 208,824 the year before (MHCLG), against a target of 1.5 million homes this Parliament.",
     "Build-to-rent investment passed £900 million in Q3 2026 and about £4.2 billion so far this year (Savills).",
     "In a rented home, the cheapest kitchen on day one is rarely the cheapest over the life of the building.",
@@ -18,15 +18,15 @@ export default {
 <h2>Headline figures</h2>
 <table class="spec"><tbody>
 <tr><th>Construction prices, 12 months to September 2026</th><td>up 3.2% (ONS)</td></tr>
-<tr><th>Private new housing output, Q3 2026 vs Q2 2026</th><td>down 4.7% (ONS)</td></tr>
-<tr><th>Total construction output, Q3 2026 vs Q2 2026</th><td>down 0.7% (ONS)</td></tr>
+<tr><th>Private new housing output, three months to October 2026</th><td>down 6.2% (ONS)</td></tr>
+<tr><th>Total construction output, three months to October 2026</th><td>down 0.3%, the fourth fall in a row (ONS)</td></tr>
 <tr><th>Net additional homes, England, 2025-26</th><td>203,688, down from 208,824 in 2024-25 (MHCLG)</td></tr>
 <tr><th>Build-to-rent investment, Q3 2026</th><td>more than £900 million; about £4.2 billion year to date (Savills)</td></tr>
 <tr><th>Private renters unhappy with how repair complaints were handled, 2024-25</th><td>46% (English Housing Survey)</td></tr>
 </tbody></table>
 
 <h2>Build costs are still rising</h2>
-<p>The Office for National Statistics reports that construction output prices rose 3.2% in the 12 months to September 2026. At the same time, total construction output fell 0.7% in the third quarter, and private new housing was the largest drag, down 4.7% on the quarter before. New work fell 1.6%, while repair and maintenance grew 0.5%.</p>
+<p>The Office for National Statistics reports that construction output prices rose 3.2% in the 12 months to September 2026, its latest quarterly price figure. Output is moving the other way. Total construction output fell 0.3% in the three months to October 2026, the fourth fall in a row, and private new housing was the largest drag, down 6.2%. New work fell 1.7%, while repair and maintenance grew 1.4%. October on its own was better, with output up 0.7% on September.</p>
 <p>For anyone pricing a scheme, that means each home costs more to build while fewer homes are being started. Every repeated item in the specification, the kitchen included, comes under more scrutiny.</p>
 <blockquote><p>"With build costs still rising and private housebuilding slowing, developers are looking harder at where the money goes. Buying cabinets direct from the factory removes layers of margin, but only if the buyer plans for lead times and shipping from the start."</p><p>Mohamed Yusuf, Director, Sanyang Cabinetry</p></blockquote>
 
@@ -59,7 +59,8 @@ export default {
 
 <h2>Sources</h2>
 <ul>
-<li>Office for National Statistics, <a href="https://www.ons.gov.uk/businessindustryandtrade/constructionindustry/bulletins/constructionoutputingreatbritain/september2026newordersandconstructionoutputpriceindicesjulytoseptember2026" rel="noopener">Construction output in Great Britain: September 2026</a>, published 12 November 2026.</li>
+<li>Office for National Statistics, <a href="https://www.ons.gov.uk/businessindustryandtrade/constructionindustry/bulletins/constructionoutputingreatbritain/september2026newordersandconstructionoutputpriceindicesjulytoseptember2026" rel="noopener">Construction output in Great Britain: September 2026</a>, published 12 November 2026 (prices).</li>
+<li>Office for National Statistics, <a href="https://www.ons.gov.uk/businessindustryandtrade/constructionindustry/bulletins/constructionoutputingreatbritain/october2026" rel="noopener">Construction output in Great Britain: October 2026</a>, published 11 December 2026 (output). ONS revised construction output back to January 2025 in this release.</li>
 <li>Ministry of Housing, Communities and Local Government, <a href="https://www.gov.uk/government/statistics/housing-supply-net-additional-dwellings-england-2025-to-2026" rel="noopener">Housing supply: net additional dwellings, England: 2025 to 2026</a>, published 26 November 2026.</li>
 <li>UK Government, <a href="https://www.gov.uk/government/news/planning-overhaul-to-reach-15-million-new-homes" rel="noopener">Planning overhaul to reach 1.5 million new homes</a>.</li>
 <li>Savills, <a href="https://www.savills.co.uk/research_articles/229130/395030-0/uk-build-to-rent-market-update---q3-2026" rel="noopener">UK Build to Rent Market Update, Q3 2026</a>, published 6 October 2026.</li>
