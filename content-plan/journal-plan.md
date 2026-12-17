@@ -60,7 +60,7 @@ search for (Search Console queries once available, then trade press, forums and 
 | [x] 2026-12-14 solid-wood-vs-mdf-kitchen-doors | Solid wood vs MDF kitchen doors | solid wood vs mdf kitchen doors | Materials and construction | /kitchen-cabinets/, /journal/kitchen-door-materials-explained/ |
 | [x] 2026-12-15 kitchen-cornice-and-pelmet | Kitchen cornice, pelmet and plinth: a finishing guide | kitchen cornice and pelmet | Buying guides | /panels-and-mouldings/ |
 | [x] 2026-12-16 kitchen-corner-unit-solutions | Corner units compared: blind corner, carousel and LeMans | kitchen corner unit solutions | Buying guides | /cabinet-units/ |
-| [ ] | Accessible kitchens and Part M: what to specify | accessible kitchen design part m | Projects and procurement | /cabinet-units/, /who-we-supply/social-housing/ |
+| [x] 2026-12-17 accessible-kitchen-design-part-m | Accessible kitchens and Part M: what to specify | accessible kitchen design part m | Projects and procurement | /cabinet-units/, /who-we-supply/social-housing/ |
 | [ ] | Student accommodation kitchens that survive tenancies | student accommodation kitchens | Projects and procurement | /who-we-supply/build-to-rent-and-student/ |
 | [ ] | Shaker kitchen doors: framed, slim and painted styles | shaker kitchen doors | Design and trends | /kitchen-cabinets/meridian/, /kitchen-cabinets/spectrum/ |
 | [ ] | High-gloss kitchens: acrylic, lacquer and foil compared | high gloss kitchen doors | Materials and construction | /kitchen-cabinets/lustre/ |
@@ -125,7 +125,7 @@ search for (Search Console queries once available, then trade press, forums and 
 | [x] 2026-12-14 kitchen-shop-drawings | Shop drawings for kitchens: what consultants check | kitchen shop drawings | Projects and procurement | /design-service/ |
 | [x] 2026-12-15 3d-kitchen-design-dubai | 3D kitchen design: what to expect from visuals | 3d kitchen design dubai | Design and trends | /design-service/ |
 | [x] 2026-12-16 kitchen-cabinet-manufacturer-uae | Kitchen cabinet manufacturer vs trader | kitchen cabinet manufacturer uae | Buying guides | /our-factories/, /about/ |
-| [ ] | Plywood kitchen cabinets for the Gulf climate | plywood kitchen cabinets dubai | Materials and construction | /journal/plywood-vs-mfc-kitchen-carcass/ |
+| [x] 2026-12-17 plywood-kitchen-cabinets-dubai | Plywood kitchen cabinets for the Gulf climate | plywood kitchen cabinets dubai | Materials and construction | /journal/plywood-vs-mfc-kitchen-carcass/ |
 | [ ] | Large villa kitchens with islands | kitchen island design dubai | Design and trends | /cabinet-units/ |
 | [ ] | Walk-in wardrobes and dressing rooms | walk in wardrobe dubai | Design and trends | /design-service/ |
 | [ ] | Internal doors from the joinery factory | wooden doors dubai | Buying guides | /journal/one-supplier-kitchens-wardrobes-doors-uae/ |
