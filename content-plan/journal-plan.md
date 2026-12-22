@@ -63,7 +63,7 @@ search for (Search Console queries once available, then trade press, forums and 
 | [x] 2026-12-17 accessible-kitchen-design-part-m | Accessible kitchens and Part M: what to specify | accessible kitchen design part m | Projects and procurement | /cabinet-units/, /who-we-supply/social-housing/ |
 | [x] 2026-12-18 student-accommodation-kitchens | Student accommodation kitchens that survive tenancies | student accommodation kitchens | Projects and procurement | /who-we-supply/build-to-rent-and-student/ |
 | [x] 2026-12-21 shaker-kitchen-doors | Shaker kitchen doors: framed, slim and painted styles | shaker kitchen doors | Design and trends | /kitchen-cabinets/meridian/, /kitchen-cabinets/spectrum/ |
-| [ ] | High-gloss kitchens: acrylic, lacquer and foil compared | high gloss kitchen doors | Materials and construction | /kitchen-cabinets/lustre/ |
+| [x] 2026-12-22 high-gloss-kitchen-doors | High-gloss kitchens: acrylic, lacquer and foil compared | high gloss kitchen doors | Materials and construction | /kitchen-cabinets/lustre/ |
 | [ ] | Oak kitchens: real veneer, laminate and woodgrain foil | oak kitchen doors | Materials and construction | /kitchen-cabinets/dapple/ |
 | [ ] | Kitchen drawer boxes: dovetail, metal and double-wall | kitchen drawer boxes | Materials and construction | /construction/ |
 | [ ] | How to budget a whole-site kitchen package | kitchen package for developers | Projects and procurement | /who-we-supply/housebuilders-and-developers/ |
@@ -128,7 +128,7 @@ search for (Search Console queries once available, then trade press, forums and 
 | [x] 2026-12-17 plywood-kitchen-cabinets-dubai | Plywood kitchen cabinets for the Gulf climate | plywood kitchen cabinets dubai | Materials and construction | /journal/plywood-vs-mfc-kitchen-carcass/ |
 | [x] 2026-12-18 kitchen-island-design-dubai | Large villa kitchens with islands | kitchen island design dubai | Design and trends | /cabinet-units/ |
 | [x] 2026-12-21 walk-in-wardrobe-dubai | Walk-in wardrobes and dressing rooms | walk in wardrobe dubai | Design and trends | /design-service/ |
-| [ ] | Internal doors from the joinery factory | wooden doors dubai | Buying guides | /journal/one-supplier-kitchens-wardrobes-doors-uae/ |
+| [x] 2026-12-22 wooden-doors-dubai | Internal doors from the joinery factory | wooden doors dubai | Buying guides | /journal/one-supplier-kitchens-wardrobes-doors-uae/ |
 | [ ] | Flexible payment terms on joinery packages | joinery payment terms | Projects and procurement | /how-it-works/ |
 | [ ] | Kitchen sample approval in the UAE | kitchen samples dubai | Projects and procurement | /design-service/ |
 | [ ] | Gloss vs matt kitchens in UAE light | matt vs gloss kitchen | Design and trends | /kitchen-cabinets/ |
