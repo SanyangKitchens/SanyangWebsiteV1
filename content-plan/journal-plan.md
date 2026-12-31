@@ -70,7 +70,7 @@ search for (Search Console queries once available, then trade press, forums and 
 | [x] 2026-12-28 kitchen-cabinet-warranty | Warranty terms to look for in trade kitchens | kitchen cabinet warranty | Buying guides | /warranty/ |
 | [x] 2026-12-29 kitchen-island-size | Kitchen islands in new builds: sizes and clearances | kitchen island size | Design and trends | /cabinet-units/ |
 | [x] 2026-12-30 moisture-resistant-kitchen-units | Moisture, steam and kitchen carcasses | moisture resistant kitchen units | Materials and construction | /journal/plywood-vs-mfc-kitchen-carcass/ |
-| [ ] | Tall larder units and pantry storage | larder unit | Buying guides | /cabinet-units/ |
+| [x] 2026-12-31 larder-unit | Tall larder units and pantry storage | larder unit | Buying guides | /cabinet-units/ |
 | [ ] | Kitchen sample sign-off: what to approve before production | kitchen samples approval | Projects and procurement | /how-it-works/ |
 | [ ] | How kitchen flat-pack assembly works on site | flat pack kitchen assembly | Buying guides | /construction/ |
 | [ ] | Kitchen trends for build-to-rent amenity spaces | communal kitchen design | Design and trends | /who-we-supply/build-to-rent-and-student/ |
@@ -135,7 +135,7 @@ search for (Search Console queries once available, then trade press, forums and 
 | [x] 2026-12-28 wood-kitchen-cabinets-dubai | Oak and walnut kitchens in UAE interiors | wood kitchen cabinets dubai | Design and trends | /kitchen-cabinets/dapple/ |
 | [x] 2026-12-29 white-kitchen-cabinets-dubai | White kitchens for UAE apartments | white kitchen cabinets dubai | Design and trends | /kitchen-cabinets/ |
 | [x] 2026-12-30 kitchen-for-holiday-home-dubai | Kitchen design for holiday homes and short lets | kitchen for holiday home dubai | Projects and procurement | /who-we-supply/villa-and-apartment-kitchens/ |
-| [ ] | Hotel and serviced apartment kitchenettes | kitchenette design hotel | Projects and procurement | /who-we-supply/fit-out-contractors/ |
+| [x] 2026-12-31 kitchenette-design-hotel | Hotel and serviced apartment kitchenettes | kitchenette design hotel | Projects and procurement | /who-we-supply/fit-out-contractors/ |
 | [ ] | Interior designers: specifying joinery that gets built | joinery for interior designers | Buying guides | /who-we-supply/interior-designers-and-architects/ |
 | [ ] | E1 and CARB P2 boards for UAE projects | e1 board kitchen uae | Materials and construction | /journal/e1-carb-p2-formaldehyde-kitchen-cabinets/ |
 | [ ] | Kitchen hardware for heavy daily use | kitchen hinges dubai | Materials and construction | /construction/ |
